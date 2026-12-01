@@ -470,5 +470,49 @@
     "license": null,
     "source": "owner-supplied (3:4 crop, polished)",
     "query": ""
+  },
+  "CR-00": {
+    "id": "owner-CR-00",
+    "title": "Crew hero",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied beach + existing CR-01",
+    "query": "",
+    "images": [
+      [
+        "HERO-beach.jpg",
+        "White-sand beach with palm trees and clear turquoise water"
+      ],
+      [
+        "CR-01.jpg",
+        "Infinity pool at a villa"
+      ]
+    ]
+  },
+  "GW-00": {
+    "id": "owner-GW-00",
+    "title": "Getaway hero",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied beach + villa pool",
+    "query": "",
+    "images": [
+      [
+        "HERO-beach.jpg",
+        "White-sand beach with palm trees and clear turquoise water"
+      ],
+      [
+        "GW-01.jpg",
+        "Villa infinity pool overlooking the ocean"
+      ]
+    ]
+  },
+  "CE-00": {
+    "id": "owner-CE-00",
+    "title": "Celebration hero",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied beach, 21:9 crop",
+    "query": ""
   }
 }

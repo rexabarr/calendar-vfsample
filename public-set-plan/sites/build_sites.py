@@ -518,7 +518,7 @@ def crew():
     <div class="cta-row"><a class="btn" href="#contact">{p['cta']}</a><a class="textlink" href="#lineup">See what's included</a></div>
     <p class="micro">Takes about a minute. No payment needed to check.</p>
   </div>
-  <div class="hero-photo">{ph("CR-01", "REAL", "Video loop: 4–6 guys arriving at the villa, first look at the pool", "4/5")}</div>
+  <div class="hero-photo">{ph("CR-00", "REAL", "Caribbean beach and villa pool", "4/5")}</div>
 </div>
 <div class="ticker" aria-hidden="true"><div class="ticker-track">{ticker}</div></div>
 </section>
@@ -793,7 +793,7 @@ def getaway():
     <p class="micro">Takes about a minute. No payment needed to check.</p>
   </div>
   <div class="stack">
-    {ph("GW-01", "REAL", "Video loop: 4 women arriving, first look at the pool", "4/5", "arch")}
+    {ph("GW-00", "REAL", "Caribbean beach and villa pool", "4/5", "arch")}
     {ph("GW-02", "PREF", "Feet in the pool, laughing", "1/1", "round")}
     <div class="note"><b>Chef dinner at 8.</b><span>Pool until then.</span></div>
   </div>
@@ -1067,7 +1067,7 @@ def celebrate():
     <div class="row"><a class="btn" href="#contact">{p['cta']}</a><span class="from">Groups of 4 from <b>$1,510</b> per person</span></div>
     <p class="micro">Takes about a minute. No payment needed to check.</p>
   </div>
-  <div class="wrap frame">{ph("CE-01", "REAL", "Video loop: group of 4 toasting at the villa pool at sunset", "21/9")}</div>
+  <div class="wrap frame">{ph("CE-00", "REAL", "White-sand beach with palm trees and clear turquoise water", "21/9")}</div>
 </section>
 
 <section class="promise-sec"><div class="wrap"><h2 class="promise-head">You bring the people. We bring the <em>night</em>.</h2><div class="promise"><div><h3>The big dinner, at home</h3><p>Your chef cooks the celebration dinner on your terrace. We can arrange the cake.</p></div><div><h3>Everyone under one roof</h3><p>From the first toast to the last breakfast, the whole group stays together.</p></div><div><h3>Out and back, together</h3><p>Your driver takes the group to the VIP table and brings everyone home.</p></div><div><h3>Planning it for someone?</h3><p>We can keep it a surprise and coordinate only with you.</p></div></div></div></section>

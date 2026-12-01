@@ -521,8 +521,8 @@ def crew():
             ("11:00", "PM", "VIP table", "Your driver gets you there and back.", "CR-05", "CREATED", "Friends at a VIP lounge table (illustrative)")]
     plan_h = "".join(f'<article><span class="time">{t}<small>{ap}</small></span>{ph(i, k, d, "4/3")}<h3>{E(h)}</h3><p>{E(x)}</p></article>' for t, ap, h, x, i, k, d in plan)
     stage = {"Private villa": ("SH-01", "REAL", "Villa exterior and pool at golden hour"), "Meals": ("SH-10", "PREF", "Chef plating dinner for the crew"),
-             "Driver": ("SH-12", "PREF", "Driver greeting the crew at arrivals, loading luggage"), "Concierge": ("SH-07", "CREATED", "Phone mockup of a concierge text chat"),
-             "Excursions": ("CR-06", "PREF", "Deep-sea fishing charter"), "Early check-in": ("SH-03", "REAL", "Villa living room on arrival"), "Welcome kit": ("SH-08", "REAL", "Welcome kit laid out")}
+             "Driver": ("SH-11", "PREF", "Your driver with the SUV"), "Concierge": ("SH-14", "CREATED", "Phone mockup of a concierge text chat"),
+             "Excursions": ("CR-06", "PREF", "Deep-sea fishing charter"), "Early check-in": ("GW-01", "REAL", "Villa infinity pool on arrival"), "Welcome kit": ("GW-03", "REAL", "Breakfast spread waiting on arrival")}
     stage_h = "".join(ph(*stage[tag], "4/3", "on" if n == 0 else "").replace('<figure ', f'<figure data-i="{n}" ', 1) for n, (tag, _, _) in enumerate(INCLUDED))
     lineup_h = "".join(f'<div class="lu-item{" on" if n == 0 else ""}" data-i="{n}"><button class="lu-btn" type="button" aria-expanded="{"true" if n == 0 else "false"}" aria-controls="lu-{n}"><span class="lu-tag">{E(tag)}</span></button>'
                        f'<div class="lu-body" id="lu-{n}"><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="lu-bar"><i></i></div></div>' for n, (tag, t, d) in enumerate(INCLUDED))
@@ -788,6 +788,17 @@ h2 em,h1 em{font-style:italic;color:var(--primary-text)}
 .form-card{background:var(--surface);border-radius:200px 200px 22px 22px;padding:84px clamp(18px,4vw,40px) 36px;border:1px solid var(--line)}
 @media (max-width:860px){.form-grid{grid-template-columns:1fr}.form-card{border-radius:22px;padding-top:32px}}
 footer .big{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--fg)}
+
+/* ---- unslop polish pass (unslop by @heydamir, CC BY 4.0) ---- */
+.kicker{font-size:.95rem;letter-spacing:.01em;text-transform:none;font-weight:600}
+h2 em{font-style:normal;color:inherit}
+/* signature: the villa-window arch, as the one bullet */
+.incl li{grid-template-columns:20px 1fr}
+.incl li::before{width:14px;height:18px;border-radius:7px 7px 2px 2px;background:var(--sea);box-shadow:none;margin-top:6px}
+.steps li::before{background:transparent;border:1.5px solid var(--sea);color:var(--sea)}
+.steps-wrap svg path{stroke:var(--line)}
+main .promise div{border-top:1px solid var(--line)}
+main .faq summary::after{color:var(--sea)}
 """
 
 GETAWAY = dict(slug="getaway", occasions=["Girls' trip", "Moms' getaway", "Birthday", "Bachelorette", "Reunion", "Just because"], cta="Check our dates & price")
@@ -1052,6 +1063,20 @@ h2 em,h1 em{color:var(--gold)}
 .rsvp .title{text-align:center;display:grid;gap:12px;justify-items:center}
 .rsvp .title p{color:var(--muted);max-width:52ch}
 footer .big{font-family:var(--display);font-style:italic;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold)}
+
+/* ---- unslop polish pass (unslop by @heydamir, CC BY 4.0) ---- */
+.kicker{font-size:.95rem;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--muted)}
+h2 em{font-style:normal;color:inherit}
+.confetti i{animation:none}
+.menu .line span,.cmp td:first-child{letter-spacing:.01em;text-transform:none;font-size:.9rem;font-weight:600}
+.cmp td:first-child{color:var(--muted)}
+.steps li::before,.prog .when{font-style:normal}
+/* chart: neutral bars, the accent only on the best value */
+.bar .fill{background:rgba(244,236,220,.14);color:var(--ivory);font-weight:700}
+.bar:last-child .fill{background:var(--gold);color:#1A1408}
+main .promise div{border-top:1px solid var(--line)}
+main .faq summary::after{color:var(--muted)}
+.pcard .lbl{letter-spacing:.01em;text-transform:none;font-size:.95rem;font-weight:600}
 """
 
 CELEB = dict(slug="celebrate", occasions=["Milestone birthday", "New chapter / divorce party", "Reunion", "Anniversary", "Retirement / promotion", "Other"], cta="Plan my celebration")

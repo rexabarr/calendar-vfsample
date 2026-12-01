@@ -522,5 +522,13 @@
     "license": null,
     "source": "owner-supplied (3:4 crop, polished)",
     "query": ""
+  },
+  "GW-02": {
+    "id": "owner-GW-02",
+    "title": "Feet in the pool",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (crop of spa pool photo)",
+    "query": ""
   }
 }

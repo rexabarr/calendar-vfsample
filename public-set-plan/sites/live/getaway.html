@@ -140,6 +140,17 @@ h2 em,h1 em{font-style:italic;color:var(--primary-text)}
 @media (max-width:860px){.form-grid{grid-template-columns:1fr}.form-card{border-radius:22px;padding-top:32px}}
 footer .big{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);color:var(--fg)}
 
+/* ---- unslop polish pass (unslop by @heydamir, CC BY 4.0) ---- */
+.kicker{font-size:.95rem;letter-spacing:.01em;text-transform:none;font-weight:600}
+h2 em{font-style:normal;color:inherit}
+/* signature: the villa-window arch, as the one bullet */
+.incl li{grid-template-columns:20px 1fr}
+.incl li::before{width:14px;height:18px;border-radius:7px 7px 2px 2px;background:var(--sea);box-shadow:none;margin-top:6px}
+.steps li::before{background:transparent;border:1.5px solid var(--sea);color:var(--sea)}
+.steps-wrap svg path{stroke:var(--line)}
+main .promise div{border-top:1px solid var(--line)}
+main .faq summary::after{color:var(--sea)}
+
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bar-bg)}
@@ -254,7 +265,7 @@ html{scroll-behavior:smooth}
   </div>
   <div class="stack">
     <figure class="ph ph-photo ph-carousel arch" style="aspect-ratio:4/5" aria-roledescription="carousel" aria-label="Caribbean beach and villa pool"><div class="car-track" tabindex="0"><img src="img/stock/HERO-beach.jpg" alt="White-sand beach with palm trees and clear turquoise water" loading="lazy"><img src="img/stock/GW-01.jpg" alt="Villa infinity pool overlooking the ocean" loading="lazy"></div><div class="car-dots"><button type="button" aria-label="Show photo 1 of 2" aria-current="true"></button><button type="button" aria-label="Show photo 2 of 2" aria-current="false"></button></div></figure>
-    <figure class="ph ph-pref round" style="aspect-ratio:1/1"><figcaption><span class="ph-id">GW-02</span><span class="ph-type">Created now, swap for real</span><span class="ph-desc">Feet in the pool, laughing</span></figcaption></figure>
+    <figure class="ph ph-photo round" style="aspect-ratio:1/1"><img src="img/stock/GW-02.jpg" alt="Feet in the pool, laughing" loading="lazy"></figure>
     <div class="note"><b>Chef dinner at 8.</b><span>Pool until then.</span></div>
   </div>
 </div></section>

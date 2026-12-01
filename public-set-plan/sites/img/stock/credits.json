@@ -48,16 +48,26 @@
     "query": ""
   },
   "CR-05": {
-    "id": "ba03a91b-2e3e-4a16-be78-b067f07966f0",
-    "title": "Top of the Bar",
-    "creator": "Sam Howzit",
-    "creator_url": "https://www.flickr.com/photos/12508217@N08",
-    "license": "BY",
-    "license_version": "2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "source_url": "https://www.flickr.com/photos/12508217@N08/16659450566",
-    "provider": "flickr",
-    "query": "nightclub lounge"
+    "id": "owner-CR-05",
+    "title": "VIP table",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (3 photos, enhanced, 4:3)",
+    "query": "",
+    "images": [
+      [
+        "CR-05a.jpg",
+        "Lounge with tufted leather booths and low tables, lit in blue and purple"
+      ],
+      [
+        "CR-05b.jpg",
+        "Roped-off VIP booth with a lit table and bottle service"
+      ],
+      [
+        "CR-05c.jpg",
+        "VIP booth with an illuminated ice bucket under blue light"
+      ]
+    ]
   },
   "CR-06": {
     "id": "owner-CR-06",

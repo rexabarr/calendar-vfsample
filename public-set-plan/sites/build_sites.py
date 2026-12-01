@@ -472,6 +472,36 @@ footer{background:var(--navy-deep)}
 .promise-head{text-transform:uppercase;line-height:.95}
 .promise div{border-top-color:var(--red)}
 footer .big{font-family:var(--display);font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;color:var(--white);line-height:1}
+/* ---- unslop polish pass (unslop by @heydamir, CC BY 4.0) ---- */
+:root{--flag:linear-gradient(var(--white),var(--white)) center/100% 2px no-repeat,linear-gradient(var(--white),var(--white)) center/2px 100% no-repeat,conic-gradient(var(--red) 0 25%,var(--navy) 0 50%,var(--red) 0 75%,var(--navy) 0)}
+/* signature: the flag-cross mark is the only bullet on the page */
+.flagdot,.ticker span::after,.form-side li::before,.steps li::before,.promise h3::before{content:"";flex:none;display:inline-block;width:14px;height:10px;background:var(--flag);transform:none;border-radius:1px}
+/* type: sentence-case labels, no wide tracking */
+.kicker{font-weight:600;font-size:.95rem;letter-spacing:.01em;text-transform:none;color:var(--soft)}
+.vs-body li span,.ticket .lbl{letter-spacing:.01em;text-transform:none;font-size:.85rem;font-weight:600}
+.story i{font-style:normal;color:var(--white)}
+/* color: red only for the primary action and the two moments (hero, nights panel) */
+.ticker{background:var(--navy);border-block:1px solid var(--line)}
+.ticker-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:0}
+.ticker span{font-size:clamp(1rem,1.5vw,1.2rem);padding:12px 14px;gap:14px}
+.ticker span:last-child::after{display:none}
+.steps li{border-top:0;background:rgba(255,255,255,.05);border:1px solid var(--line);gap:12px}
+.steps li::before{width:auto;height:auto;background:none;content:"Step " counter(s);font-family:var(--body);font-weight:600;font-size:.95rem;letter-spacing:.01em;text-transform:none;color:var(--soft);padding-left:22px;position:relative}
+.steps li{position:relative}
+.steps li::after{content:"";position:absolute;left:28px;top:33px;width:14px;height:10px;background:var(--flag);border-radius:1px}
+.card .pos{background:var(--navy-deep)}
+.plan .time{border-bottom:1px solid var(--line)}
+.lu-btn::after{color:var(--soft)}
+main .faq summary::after{color:var(--soft)}
+main .promise div{border-top:1px solid var(--line)}
+main .promise h3{display:flex;align-items:center;gap:10px}
+.vs-us li::before{background:rgba(255,255,255,.14)}
+.ticket .stub{background:var(--navy-deep)}
+.ticket.alt .stub{background:var(--navy)}
+.form-side li{gap:12px}
+/* spacing on the 4px scale */
+.head{margin-bottom:40px;gap:12px}
+.ticker{margin-top:48px}
 """
 
 CREW = dict(slug="crew", occasions=["Guys trip", "Birthday", "Bachelor party", "Reunion", "Golf or fishing trip", "Just because"], cta="Check our dates & price")
@@ -498,7 +528,7 @@ def crew():
                        f'<div class="lu-body" id="lu-{n}"><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div><div class="lu-bar"><i></i></div></div>' for n, (tag, t, d) in enumerate(INCLUDED))
     exc = [("Deep-sea fishing", "CR-06", "Fishing charter"), ("Golf", "CR-07", "Golf course"), ("ATVs", "CR-08", "ATV ride"), ("Cigar tour", "CR-09", "Cigar factory tour")]
     exc_h = "".join(f'<article>{ph(i, "PREF", d, "1/1")}<h3>{E(t)}</h3></article>' for t, i, d in exc)
-    ticker = "".join(f"<span>{w}</span>" for w in ["Private pool", "Chef dinners", "Driver on call", "VIP tables", "Deep-sea fishing", "Golf", "One price, split by the crew"] * 2)
+    ticker = "".join(f"<span>{w}</span>" for w in ["Private pool", "Chef dinners", "Driver on call", "VIP tables", "Deep-sea fishing", "Golf", "One price, split by the crew"])
     them = [("Space", "Shared pool, lobby and beach"), ("Getting around", "Shuttle buses and taxi lines"), ("Food", "Buffet lines and reservations"), ("Price", "Room rate plus resort fees and add-ons")]
     us = [("Space", "The whole villa is yours"), ("Getting around", "Your own driver, on your schedule"), ("Food", "A private chef in your kitchen"), ("Price", "One all-in price, split by the crew")]
     li = lambda rows: "".join(f"<li><div><span>{E(a)}</span>{E(b)}</div></li>" for a, b in rows)
@@ -516,7 +546,7 @@ def crew():
     <p class="sub">Private villa. Private chef. A driver and a concierge on call. You just show up.</p>
     <div class="price-chip"><b>$1,510</b><span>per person · crew of 4, 3 nights</span></div>
     <div class="cta-row"><a class="btn" href="#contact">{p['cta']}</a><a class="textlink" href="#lineup">See what's included</a></div>
-    <p class="micro">Takes about a minute. No payment needed to check.</p>
+    <p class="micro">Takes about a minute · No payment needed to check</p>
   </div>
   <div class="hero-photo">{ph("CR-00", "REAL", "Caribbean beach and villa pool", "4/5")}</div>
 </div>
@@ -532,10 +562,10 @@ def crew():
     <p>You finish your drink, get dressed, and your driver takes you straight to your VIP table. Security comes along, and the driver is waiting when the night is over.</p>
     <p class="close">That's DR Experiences. <b>Travel like the top 0.1%.</b></p>
   </div>
-  <div class="phone" role="img" aria-label="Example text conversation with the concierge"><span class="meta">Concierge · SH-07 phone mockup</span>
+  <div class="phone" role="img" aria-label="Example text conversation with the concierge"><span class="meta">Your concierge · today 9:41 PM</span>
     <div class="bub me">Lounge tonight for the 4 of us? Somewhere chill, good music.</div>
     <div class="bub them">Done. Your driver has the details and will be outside at 10:30. Table's reserved under your name.</div>
-    <span class="meta">Example conversation</span></div>
+    <span class="meta">Replies 10am–4pm ET, AI assistant after hours</span></div>
 </div></section>
 
 <section class="tight" id="lineup"><div class="wrap">
@@ -613,7 +643,7 @@ def crew():
 </div></section>
 </main>
 <footer><div class="wrap"><span class="big">Travel like the top 0.1%.</span>
-<div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span><span>[EMAIL]</span><span>[PHONE]</span><span>[BUSINESS ADDRESS]</span><span>@[HANDLE]</span></div>
+<div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span></div>
 <span>DR Experiences · Private villa group trips to the Dominican Republic. Prices are per person and depend on group size, dates and villa.</span></div></footer>"""
     body += LINEUP_JS
     PAGE_CTA["DR Experiences Crew Trips"] = p["cta"]
@@ -790,7 +820,7 @@ def getaway():
     <h1>Four days where nobody <em>needs</em> anything from you.</h1>
     <p class="sub">You plan everything for everyone. This trip, we plan for you: your own villa and pool, a chef for most of your meals, and a concierge a text away.</p>
     <div class="row"><a class="btn" href="#contact">{p['cta']}</a><span class="from">From <b>$1,510</b> per person</span></div>
-    <p class="micro">Takes about a minute. No payment needed to check.</p>
+    <p class="micro">Takes about a minute · No payment needed to check</p>
   </div>
   <div class="stack">
     {ph("GW-00", "REAL", "Caribbean beach and villa pool", "4/5", "arch")}
@@ -807,10 +837,10 @@ def getaway():
     <p>You finish your drink, get dressed, and your driver takes you straight to your table. Security comes along, and the driver is waiting when you're ready to head back.</p>
     <p class="close">That's DR Experiences. Travel like the top 0.1%.</p>
   </div>
-  <div class="phone" role="img" aria-label="Example text conversation with the concierge"><span class="meta">Concierge · SH-07 phone mockup</span>
+  <div class="phone" role="img" aria-label="Example text conversation with the concierge"><span class="meta">Your concierge · today 9:41 PM</span>
     <div class="bub me">Can we do a spa morning tomorrow for 4? Then a rooftop at night 🙏</div>
     <div class="bub them">Done. Spa at 10am, driver picks you up at 9:30. Rooftop table is booked for 9pm.</div>
-    <span class="meta">Example conversation</span></div>
+    <span class="meta">Replies 10am–4pm ET, AI assistant after hours</span></div>
 </div></section>
 
 <section><div class="wrap incl">
@@ -883,7 +913,7 @@ def getaway():
 </div></section>
 </main>
 <footer><div class="wrap"><span class="big">Travel like the top 0.1%.</span>
-<div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span><span>[EMAIL]</span><span>[PHONE]</span><span>[BUSINESS ADDRESS]</span><span>@[HANDLE]</span></div>
+<div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span></div>
 <span>DR Experiences · Private villa group trips to the Dominican Republic. Prices are per person and depend on group size, dates and villa.</span></div></footer>"""
     PAGE_CTA["DR Experiences Getaways"] = p["cta"]
     return doc("DR Experiences Getaways", "A private villa, a private pool, most meals made in your villa and a concierge a text away. From $1,510/person.",
@@ -1065,7 +1095,7 @@ def celebrate():
     <h1>Some birthdays deserve <em>a villa</em>.</h1>
     <p class="sub">Bring your people. We'll bring the chef, the driver, the concierge and the plan.</p>
     <div class="row"><a class="btn" href="#contact">{p['cta']}</a><span class="from">Groups of 4 from <b>$1,510</b> per person</span></div>
-    <p class="micro">Takes about a minute. No payment needed to check.</p>
+    <p class="micro">Takes about a minute · No payment needed to check</p>
   </div>
   <div class="wrap frame">{ph("CE-00", "REAL", "White-sand beach with palm trees and clear turquoise water", "21/9")}</div>
 </section>
@@ -1089,10 +1119,10 @@ def celebrate():
     <p>Your driver takes the whole group to your VIP table. Security comes along, and the driver is waiting when the night is over.</p>
     <p class="close">That's DR Experiences. Celebrate like the top 0.1%.</p>
   </div>
-  <div class="phone" role="img" aria-label="Example text conversation with the concierge"><span class="meta">Concierge · SH-07 phone mockup</span>
+  <div class="phone" role="img" aria-label="Example text conversation with the concierge"><span class="meta">Your concierge · today 9:41 PM</span>
     <div class="bub me">Birthday dinner tonight, then a VIP table for the 4 of us? 🎉</div>
     <div class="bub them">Done. Cake is with the chef for 8pm. Table's booked for 10:30 and your driver will be outside.</div>
-    <span class="meta">Example conversation</span></div>
+    <span class="meta">Replies 10am–4pm ET, AI assistant after hours</span></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -1169,7 +1199,7 @@ def celebrate():
 </div></section>
 </main>
 <footer><div class="wrap"><span class="big">Celebrate like the top 0.1%.</span>
-<div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span><span>[EMAIL]</span><span>[PHONE]</span><span>[BUSINESS ADDRESS]</span><span>@[HANDLE]</span></div>
+<div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span></div>
 <span>DR Experiences · Private villa group trips to the Dominican Republic. Prices are per person and depend on group size, dates and villa.</span></div></footer>"""
     PAGE_CTA["DR Experiences Celebrations"] = p["cta"]
     return doc("DR Experiences Celebrations", "Turn 40, 50 or a new chapter into a private villa trip with your people. Chef, driver, concierge, VIP nights. From $1,510/person.",

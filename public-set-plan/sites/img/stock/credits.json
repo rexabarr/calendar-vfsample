@@ -454,5 +454,13 @@
         "Tennis court surrounded by palm trees near the beach"
       ]
     ]
+  },
+  "GW-01": {
+    "id": "owner-GW-01",
+    "title": "Villa infinity pool",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (4:5 crop, polished)",
+    "query": ""
   }
 }

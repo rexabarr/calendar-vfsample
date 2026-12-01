@@ -814,7 +814,7 @@ def getaway():
 </div></section>
 
 <section><div class="wrap incl">
-  <div class="sticky">{ph("SH-01", "REAL", "Villa exterior and pool at golden hour", "3/4", "arch")}</div>
+  <div class="sticky">{ph("GW-12", "REAL", "Sandy path through palms leading to a turquoise beach", "3/4", "arch")}</div>
   <div><div class="head"><span class="kicker">What's included</span><h2>Taken care of, <em>start</em> to finish.</h2></div>
     <ul>{incl_h}</ul><p class="excl"><b>Not included:</b> {NOT_INCLUDED}</p></div>
 </div></section>

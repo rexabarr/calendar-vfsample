@@ -432,5 +432,27 @@
         "Group riding ATVs on a shaded dirt trail"
       ]
     ]
+  },
+  "CR-07": {
+    "id": "owner-CR-07",
+    "title": "Golf",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (3 photos, polished, square)",
+    "query": "",
+    "images": [
+      [
+        "CR-07a.jpg",
+        "Oceanfront golf course on a rocky Caribbean coastline"
+      ],
+      [
+        "CR-07b.jpg",
+        "Resort lawn and palm gardens overlooking the ocean"
+      ],
+      [
+        "CR-07c.jpg",
+        "Tennis court surrounded by palm trees near the beach"
+      ]
+    ]
   }
 }

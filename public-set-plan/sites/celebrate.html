@@ -225,6 +225,11 @@ form .btn{justify-self:start}
 .reviews{border:2px dashed var(--line);border-radius:var(--card-radius);padding:28px;display:grid;gap:14px;justify-items:center;text-align:center}
 .reviews .ph{width:100%}
 .reviews p{color:var(--muted);max-width:56ch}
+.reviews-bg{border:0;min-height:340px;align-content:center;padding:56px 24px;
+  background:linear-gradient(rgba(8,8,8,.42),rgba(8,8,8,.72)),url(img/stock/SH-17.jpg) center 26%/cover no-repeat}
+@media (min-width:900px){.reviews-bg{min-height:440px}}
+.reviews-bg p{color:#F5F0E8;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.reviews-bg .rv-big{font-family:var(--display);font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.1;color:#FFFFFF;max-width:20ch}
 footer{padding-block:48px;font-size:.9rem;color:var(--muted)}
 footer .wrap{display:grid;gap:14px}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
@@ -330,7 +335,7 @@ html{scroll-behavior:smooth}
 
 <section style="padding-top:0"><div class="wrap">
   <div class="head"><span class="kicker">Reviews</span><h2>From our <em>guests</em></h2></div>
-  <div class="reviews"><figure class="ph ph-real " style="aspect-ratio:16/5"><figcaption><span class="ph-id">SH-17</span><span class="ph-type">Real photo needed</span><span class="ph-desc">Guest photos and reviews, with written permission</span></figcaption></figure><p>Our first groups travel in early 2027. Real reviews from real guests will appear here, with their permission.</p></div>
+  <div class="reviews reviews-bg" role="img" aria-label="Guests laughing and toasting at a DR Experiences event in the Dominican Republic"><p class="rv-big">Real guests. Real nights in the DR.</p><p>From our DR Experiences event. Full trip reviews from our first groups arrive after they travel in early 2027.</p></div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">

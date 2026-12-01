@@ -226,16 +226,30 @@
     "query": "infinity pool"
   },
   "CE-08": {
-    "id": "0ac7669e-83d9-4686-bde7-3d3f92eefc0e",
-    "title": "Table Setting",
-    "creator": "Tracy Hunter",
-    "creator_url": "https://www.flickr.com/photos/11121785@N00",
-    "license": "BY",
-    "license_version": "2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "source_url": "https://www.flickr.com/photos/11121785@N00/169740178",
-    "provider": "flickr",
-    "query": "table setting"
+    "id": "owner-CE-08",
+    "title": "Celebration dinner",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (4 photos, enhanced, shown whole on 16:10 blur)",
+    "query": "",
+    "images": [
+      [
+        "CE-08a.jpg",
+        "Friends laughing around an outdoor dinner table"
+      ],
+      [
+        "CE-08b.jpg",
+        "Three friends toasting at a sunny terrace table"
+      ],
+      [
+        "CE-08c.jpg",
+        "Two friends toasting over a sparkler at a celebration dinner"
+      ],
+      [
+        "CE-08d.jpg",
+        "Friends taking a selfie at a lively dinner table"
+      ]
+    ]
   },
   "CR-09": {
     "id": "7e0d27ad-9e47-4951-b2d8-dc6b2d719cda",

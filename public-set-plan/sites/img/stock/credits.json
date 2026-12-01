@@ -410,5 +410,27 @@
         "Friends toasting by a jungle plunge pool with floating breakfast trays"
       ]
     ]
+  },
+  "CR-08": {
+    "id": "owner-CR-08",
+    "title": "ATVs",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (3 photos, polished, square)",
+    "query": "",
+    "images": [
+      [
+        "CR-08a.jpg",
+        "Rider splashing an ATV through a jungle stream"
+      ],
+      [
+        "CR-08b.jpg",
+        "ATV convoy riding through a waterfall canyon"
+      ],
+      [
+        "CR-08c.jpg",
+        "Group riding ATVs on a shaded dirt trail"
+      ]
+    ]
   }
 }

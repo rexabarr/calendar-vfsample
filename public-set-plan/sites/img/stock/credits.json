@@ -348,5 +348,23 @@
         "Woman standing in clear turquoise water on a Caribbean beach"
       ]
     ]
+  },
+  "CE-07": {
+    "id": "owner-CE-07",
+    "title": "Birthday cakes",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (2 cakes, enhanced, shown whole on 16:10 blur)",
+    "query": "",
+    "images": [
+      [
+        "CE-07a.jpg",
+        "Pink and white birthday cake with gold Happy Birthday topper and butterflies"
+      ],
+      [
+        "CE-07b.jpg",
+        "Two-tier tropical cake with palm trees and a sunset scene"
+      ]
+    ]
   }
 }

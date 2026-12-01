@@ -388,5 +388,27 @@
     "license": null,
     "source": "owner-supplied (guests from owner DR event; owner confirms permission)",
     "query": ""
+  },
+  "GW-10": {
+    "id": "owner-GW-10",
+    "title": "Spa day",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (3 photos, polished, 3:4)",
+    "query": "",
+    "images": [
+      [
+        "GW-10b.jpg",
+        "Friends in white robes being served herbal tea in a tropical garden"
+      ],
+      [
+        "GW-10c.jpg",
+        "Two women relaxing in robes by an outdoor fire pit"
+      ],
+      [
+        "GW-10a.jpg",
+        "Friends toasting by a jungle plunge pool with floating breakfast trays"
+      ]
+    ]
   }
 }

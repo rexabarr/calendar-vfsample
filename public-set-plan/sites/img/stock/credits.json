@@ -312,5 +312,31 @@
     "license": null,
     "source": "owner-supplied (likely Freepik; background replaced with villa terrace)",
     "query": ""
+  },
+  "CE-02": {
+    "id": "owner-CE-02",
+    "title": "40th and 50th celebrations",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (4 photos, enhanced, sized 4:5)",
+    "query": "",
+    "images": [
+      [
+        "CE-02b.jpg",
+        "Man holding a black and gold 40th birthday cake"
+      ],
+      [
+        "CE-02c.jpg",
+        "Four friends dressed up for a birthday celebration"
+      ],
+      [
+        "CE-02a.jpg",
+        "Large group of friends at a birthday party"
+      ],
+      [
+        "CE-02d.jpg",
+        "Woman standing in clear turquoise water on a Caribbean beach"
+      ]
+    ]
   }
 }

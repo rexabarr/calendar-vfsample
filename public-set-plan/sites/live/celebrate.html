@@ -40,6 +40,14 @@ h2 em,h1 em{color:var(--gold)}
 .frame .ph{width:100%}
 .frame .ph{outline:1px solid var(--gold);outline-offset:10px;border-radius:2px}
 /* occasions */
+.mile{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.mile-photo .ph{outline:1px solid var(--gold);outline-offset:10px;border-radius:2px}
+.mile-copy{display:grid;gap:18px;justify-items:start}
+.mile-copy p{color:var(--muted);font-size:1.08rem;max-width:52ch}
+.mile-copy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.mile-copy li{display:flex;gap:12px;align-items:center}
+.mile-copy li::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold);flex:none}
+@media (max-width:820px){.mile{grid-template-columns:1fr;gap:36px}.mile-photo{max-width:440px;width:100%;margin-inline:auto}}
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .place{all:unset;cursor:pointer;display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px 12px 18px;text-align:center;transition:transform .2s ease,border-color .2s}
 .place:hover{transform:translateY(-4px);border-color:var(--gold)}
@@ -240,9 +248,15 @@ html{scroll-behavior:smooth}
 </section>
 
 <section class="promise-sec"><div class="wrap"><h2 class="promise-head">You bring the people. We bring the <em>night</em>.</h2><div class="promise"><div><h3>The big dinner, at home</h3><p>Your chef cooks the celebration dinner on your terrace. We can arrange the cake.</p></div><div><h3>Everyone under one roof</h3><p>From the first toast to the last breakfast, the whole group stays together.</p></div><div><h3>Out and back, together</h3><p>Your driver takes the group to the VIP table and brings everyone home.</p></div><div><h3>Planning it for someone?</h3><p>We can keep it a surprise and coordinate only with you.</p></div></div></div></section>
-<section class="tight"><div class="wrap">
-  <div class="head"><span class="kicker">What are you celebrating?</span><h2>Pick your <em>occasion</em>.</h2><p>Tap one and we'll add it to your inquiry.</p></div>
-  <div class="cards"><button class="place" type="button" data-occ="Milestone birthday"><figure class="ph ph-created " style="aspect-ratio:1/1"><figcaption><span class="ph-id">CE-02</span><span class="ph-type">Created image</span><span class="ph-desc">“40” balloons at the pool (illustrative)</span></figcaption></figure><small>Celebrating</small><b>40th · 50th</b></button><button class="place" type="button" data-occ="New chapter / divorce party"><figure class="ph ph-photo " style="aspect-ratio:1/1"><img src="img/stock/CE-03.jpg" alt="Champagne toast (illustrative)" loading="lazy"></figure><small>Celebrating</small><b>New chapter</b></button><button class="place" type="button" data-occ="Reunion"><figure class="ph ph-created " style="aspect-ratio:1/1"><figcaption><span class="ph-id">CE-04</span><span class="ph-type">Created image</span><span class="ph-desc">Reunion group photo (illustrative)</span></figcaption></figure><small>Celebrating</small><b>Reunion</b></button><button class="place" type="button" data-occ="Anniversary"><figure class="ph ph-created " style="aspect-ratio:1/1"><figcaption><span class="ph-id">CE-05</span><span class="ph-type">Created image</span><span class="ph-desc">Anniversary dinner (illustrative)</span></figcaption></figure><small>Celebrating</small><b>Anniversary</b></button><button class="place" type="button" data-occ="Retirement / promotion"><figure class="ph ph-photo " style="aspect-ratio:1/1"><img src="img/stock/CE-06.jpg" alt="Retirement toast (illustrative)" loading="lazy"></figure><small>Celebrating</small><b>Retirement</b></button></div>
+<section class="tight"><div class="wrap mile">
+  <div class="mile-photo"><figure class="ph ph-photo ph-carousel " style="aspect-ratio:4/5" aria-roledescription="carousel" aria-label="40th and 50th birthday celebrations"><div class="car-track" tabindex="0"><img src="img/stock/CE-02b.jpg" alt="Man holding a black and gold 40th birthday cake" loading="lazy"><img src="img/stock/CE-02c.jpg" alt="Four friends dressed up for a birthday celebration" loading="lazy"><img src="img/stock/CE-02a.jpg" alt="Large group of friends at a birthday party" loading="lazy"><img src="img/stock/CE-02d.jpg" alt="Woman standing in clear turquoise water on a Caribbean beach" loading="lazy"></div><div class="car-dots"><button type="button" aria-label="Show photo 1 of 4" aria-current="true"></button><button type="button" aria-label="Show photo 2 of 4" aria-current="false"></button><button type="button" aria-label="Show photo 3 of 4" aria-current="false"></button><button type="button" aria-label="Show photo 4 of 4" aria-current="false"></button></div></figure></div>
+  <div class="mile-copy">
+    <span class="kicker">The big ones</span>
+    <h2>Your 40th. Your 50th. <em>In a villa.</em></h2>
+    <p>Gather your people for the birthday that deserves more than a dinner reservation: a private villa, a chef-cooked celebration dinner on the terrace, the cake, the toast, and a VIP night out with your driver waiting.</p>
+    <ul><li>Celebration dinner cooked in your villa</li><li>Cake and decor arranged on request</li><li>We can keep it a surprise</li></ul>
+    <button class="btn" type="button" data-occ="Milestone birthday">Plan my milestone birthday</button>
+  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap letter">
@@ -364,7 +378,7 @@ html{scroll-behavior:smooth}
 </main>
 <footer><div class="wrap"><span class="big">Celebrate like the top 0.1%.</span>
 <div class="links"><span>Terms</span><span>Privacy</span><span>Guest conduct policy</span><span>[EMAIL]</span><span>[PHONE]</span><span>[BUSINESS ADDRESS]</span><span>@[HANDLE]</span></div>
-<span>DR Experiences · Private villa group trips to the Dominican Republic. Prices are per person and depend on group size, dates and villa.</span></div></footer><section class="credits"><div class="wrap"><details><summary>Example photo credits</summary><ul><li><a href="https://www.flickr.com/photos/45409431@N00/6230149298">pool sunset</a> by marfis75, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/41014897@N08/5213312583">The champagne toast</a> by mauitimeweekly, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/24550592@N08/2522734036">Champagne Glasses.</a> by S.Su, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/11121785@N00/169740178">Table Setting</a> by Tracy Hunter, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/12508217@N08/16659450566">Top of the Bar</a> by Sam Howzit, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li>Charter boat photo: Big Marlin Charters, Punta Cana</li></ul></details></div></section>
+<span>DR Experiences · Private villa group trips to the Dominican Republic. Prices are per person and depend on group size, dates and villa.</span></div></footer><section class="credits"><div class="wrap"><details><summary>Example photo credits</summary><ul><li><a href="https://www.flickr.com/photos/45409431@N00/6230149298">pool sunset</a> by marfis75, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/11121785@N00/169740178">Table Setting</a> by Tracy Hunter, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li><a href="https://www.flickr.com/photos/12508217@N08/16659450566">Top of the Bar</a> by Sam Howzit, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li><li>Charter boat photo: Big Marlin Charters, Punta Cana</li></ul></details></div></section>
 <div class="mbar"><a class="btn" href="#contact">Plan my celebration</a></div>
 <script>
 var QUOTE_URL="https://drmwqgcqrvxkcibrptep.supabase.co/functions/v1/quote";

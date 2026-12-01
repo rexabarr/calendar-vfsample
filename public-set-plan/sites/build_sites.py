@@ -923,6 +923,14 @@ h2 em,h1 em{color:var(--gold)}
 .frame .ph{width:100%}
 .frame .ph{outline:1px solid var(--gold);outline-offset:10px;border-radius:2px}
 /* occasions */
+.mile{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.mile-photo .ph{outline:1px solid var(--gold);outline-offset:10px;border-radius:2px}
+.mile-copy{display:grid;gap:18px;justify-items:start}
+.mile-copy p{color:var(--muted);font-size:1.08rem;max-width:52ch}
+.mile-copy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.mile-copy li{display:flex;gap:12px;align-items:center}
+.mile-copy li::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--gold);flex:none}
+@media (max-width:820px){.mile{grid-template-columns:1fr;gap:36px}.mile-photo{max-width:440px;width:100%;margin-inline:auto}}
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .place{all:unset;cursor:pointer;display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);padding:12px 12px 18px;text-align:center;transition:transform .2s ease,border-color .2s}
 .place:hover{transform:translateY(-4px);border-color:var(--gold)}
@@ -1020,10 +1028,7 @@ def celebrate():
                       (80, 58, "var(--rose)", "30deg"), (93, 40, "var(--sky)", "-36deg"), (70, 12, "var(--gold)", "60deg"), (30, 80, "var(--gold)", "-50deg"),
                       (60, 76, "var(--sky)", "20deg"), (42, 8, "var(--rose)", "-8deg")]
     conf = "".join(f'<i style="left:{x}%;top:{y}%;background:{c};transform:rotate({r});--rot2:{r};animation-delay:{n*0.6:.1f}s"></i>' for n, (x, y, c, r) in enumerate(confetti_spots))
-    occ = [("Milestone birthday", "40th · 50th", "CE-02", "“40” balloons at the pool (illustrative)"), ("New chapter / divorce party", "New chapter", "CE-03", "Champagne toast (illustrative)"),
-           ("Reunion", "Reunion", "CE-04", "Reunion group photo (illustrative)"), ("Anniversary", "Anniversary", "CE-05", "Anniversary dinner (illustrative)"),
-           ("Retirement / promotion", "Retirement", "CE-06", "Retirement toast (illustrative)")]
-    occ_h = "".join(f'<button class="place" type="button" data-occ="{E(v)}">{ph(i, "CREATED", d, "1/1")}<small>Celebrating</small><b>{E(t)}</b></button>' for v, t, i, d in occ)
+    mile_ph = ph("CE-02", "CREATED", "40th and 50th birthday celebrations", "4/5")
     menu_h = "".join(f'<div class="item"><div class="line"><h3>{E(t)}</h3><span class="dots"></span><span>{"Separate" if tag == "Excursions" else "Included"}</span></div><p>{E(d)}</p></div>' for tag, t, d in INCLUDED)
     team = [("SH-10", "PREF", "Chef plating dinner", "Private chef", "Your birthday dinner, cooked in your villa."),
             ("SH-14", "REAL", "Your personal concierge (the VA)", "Personal concierge", "Your point of contact from booking to departure."),
@@ -1061,9 +1066,15 @@ def celebrate():
 </section>
 
 <section class="promise-sec"><div class="wrap"><h2 class="promise-head">You bring the people. We bring the <em>night</em>.</h2><div class="promise"><div><h3>The big dinner, at home</h3><p>Your chef cooks the celebration dinner on your terrace. We can arrange the cake.</p></div><div><h3>Everyone under one roof</h3><p>From the first toast to the last breakfast, the whole group stays together.</p></div><div><h3>Out and back, together</h3><p>Your driver takes the group to the VIP table and brings everyone home.</p></div><div><h3>Planning it for someone?</h3><p>We can keep it a surprise and coordinate only with you.</p></div></div></div></section>
-<section class="tight"><div class="wrap">
-  <div class="head"><span class="kicker">What are you celebrating?</span><h2>Pick your <em>occasion</em>.</h2><p>Tap one and we'll add it to your inquiry.</p></div>
-  <div class="cards">{occ_h}</div>
+<section class="tight"><div class="wrap mile">
+  <div class="mile-photo">{mile_ph}</div>
+  <div class="mile-copy">
+    <span class="kicker">The big ones</span>
+    <h2>Your 40th. Your 50th. <em>In a villa.</em></h2>
+    <p>Gather your people for the birthday that deserves more than a dinner reservation: a private villa, a chef-cooked celebration dinner on the terrace, the cake, the toast, and a VIP night out with your driver waiting.</p>
+    <ul><li>Celebration dinner cooked in your villa</li><li>Cake and decor arranged on request</li><li>We can keep it a surprise</li></ul>
+    <button class="btn" type="button" data-occ="Milestone birthday">Plan my milestone birthday</button>
+  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap letter">

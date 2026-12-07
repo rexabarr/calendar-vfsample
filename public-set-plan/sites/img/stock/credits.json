@@ -97,16 +97,12 @@
     ]
   },
   "GW-03": {
-    "id": "530342bf-957a-4ce4-9872-ac1280583d8d",
-    "title": "Fruit breakfast",
-    "creator": "Andy Hay",
-    "creator_url": "https://www.flickr.com/photos/29172291@N00",
-    "license": "BY",
-    "license_version": "2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "source_url": "https://www.flickr.com/photos/29172291@N00/24487077785",
-    "provider": "flickr",
-    "query": "fruit breakfast"
+    "id": "owner-GW-03",
+    "title": "Dominican breakfast",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (mangu breakfast)",
+    "query": ""
   },
   "GW-06": {
     "id": "e4251ccf-c484-4bbe-9785-61f36016bf74",
@@ -276,16 +272,12 @@
     "query": "pool sunset"
   },
   "CR-03": {
-    "id": "113d3cf2-d5ea-436f-87a3-ec528cc228c1",
-    "title": "Mmm... Breakfast Porn",
-    "creator": "jeffreyw",
-    "creator_url": "https://www.flickr.com/photos/7927684@N03",
-    "license": "BY",
-    "license_version": "2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/",
-    "source_url": "https://www.flickr.com/photos/7927684@N03/8337577843",
-    "provider": "flickr",
-    "query": "breakfast eggs coffee"
+    "id": "owner-CR-03",
+    "title": "Dominican breakfast",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (mangu breakfast)",
+    "query": ""
   },
   "SH-11": {
     "id": "owner-SH-11-v2",

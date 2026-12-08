@@ -530,5 +530,21 @@
     "license": null,
     "source": "owner-supplied (3:4 crop)",
     "query": ""
+  },
+  "CR-10": {
+    "id": "owner-CR-10",
+    "title": "Private chef serving the crew",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied",
+    "query": ""
+  },
+  "CR-11": {
+    "id": "owner-CR-11",
+    "title": "Chef serving dinner on the villa terrace",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied",
+    "query": ""
   }
 }

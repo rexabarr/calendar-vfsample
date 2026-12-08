@@ -509,7 +509,7 @@ CREW = dict(slug="crew", occasions=["Guys trip", "Birthday", "Bachelor party", "
 
 def crew():
     p = CREW
-    roster = [("Chef", "SH-10", "PREF", "Chef plating dinner for a group in the villa kitchen", "Private chef", "Dinner in the villa every night but one. Grilled fish, steak, whatever the crew wants."),
+    roster = [("Chef", "CR-10", "PREF", "Private chef serving dinner to the crew on the villa terrace", "Private chef", "Dinner in the villa every night but one. Grilled fish, steak, whatever the crew wants."),
               ("Concierge", "SH-14", "REAL", "Headshot of your personal concierge (the VA)", "Personal concierge", "Your point of contact from booking to wheels-up."),
               ("Driver", "SH-11", "PREF", "Driver holding the SUV door for guests at night", "Driver", "Airport pickup, nights out, the random roadside stop."),
               ("Security", "SH-13", "PREF", "Security walking a group from a venue to the SUV", "Security", "Along for scheduled outings, so you can focus on the night."),
@@ -520,7 +520,7 @@ def crew():
             ("8:00", "PM", "Chef's dinner", "On the terrace, cooked in your villa.", "SH-05", "REAL", "Villa table set for dinner"),
             ("11:00", "PM", "VIP table", "Your driver gets you there and back.", "CR-05", "CREATED", "Friends at a VIP lounge table (illustrative)")]
     plan_h = "".join(f'<article><span class="time">{t}<small>{ap}</small></span>{ph(i, k, d, "4/3")}<h3>{E(h)}</h3><p>{E(x)}</p></article>' for t, ap, h, x, i, k, d in plan)
-    stage = {"Private villa": ("SH-01", "REAL", "Villa exterior and pool at golden hour"), "Meals": ("SH-10", "PREF", "Chef plating dinner for the crew"),
+    stage = {"Private villa": ("SH-01", "REAL", "Villa exterior and pool at golden hour"), "Meals": ("CR-11", "PREF", "Private chef serving dinner to the crew by the pool"),
              "Driver": ("SH-11", "PREF", "Your driver with the SUV"), "Concierge": ("SH-14", "CREATED", "Phone mockup of a concierge text chat"),
              "Excursions": ("CR-06", "PREF", "Deep-sea fishing charter"), "Early check-in": ("GW-01", "REAL", "Villa infinity pool on arrival"), "Welcome kit": ("GW-03", "REAL", "Breakfast spread waiting on arrival")}
     stage_h = "".join(ph(*stage[tag], "4/3", "on" if n == 0 else "").replace('<figure ', f'<figure data-i="{n}" ', 1) for n, (tag, _, _) in enumerate(INCLUDED))

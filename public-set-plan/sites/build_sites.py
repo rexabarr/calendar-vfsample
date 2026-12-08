@@ -517,7 +517,7 @@ def crew():
     roster_h = "".join(f'<article class="card"><span class="pos">{E(pos)}</span>{ph(i, k, d, "4/5")}<div class="body"><b>{E(r)}</b><p>{E(l)}</p></div></article>' for pos, i, k, d, r, l in roster)
     plan = [("9:30", "AM", "Breakfast by the pool", "Coffee, eggs, fresh fruit. Nobody cooks.", "CR-03", "PREF", "Breakfast by the pool, guys trip"),
             ("1:00", "PM", "Fishing or golf", "Deep-sea charter or a tee time, booked by your concierge.", "CR-04", "PREF", "Deep-sea fishing catch or golf course"),
-            ("8:00", "PM", "Chef's dinner", "On the terrace, cooked in your villa.", "SH-05", "REAL", "Villa table set for dinner"),
+            ("8:00", "PM", "Chef's dinner", "On the terrace, cooked in your villa.", "CR-12", "REAL", "Chef serving grilled shrimp and tostones to the crew by the pool"),
             ("11:00", "PM", "VIP table", "Your driver gets you there and back.", "CR-05", "CREATED", "Friends at a VIP lounge table (illustrative)")]
     plan_h = "".join(f'<article><span class="time">{t}<small>{ap}</small></span>{ph(i, k, d, "4/3")}<h3>{E(h)}</h3><p>{E(x)}</p></article>' for t, ap, h, x, i, k, d in plan)
     stage = {"Private villa": ("SH-01", "REAL", "Villa exterior and pool at golden hour"), "Meals": ("CR-11", "PREF", "Private chef serving dinner to the crew by the pool"),

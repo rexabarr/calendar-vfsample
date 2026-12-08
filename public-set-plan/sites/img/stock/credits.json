@@ -554,5 +554,13 @@
     "license": null,
     "source": "owner-supplied",
     "query": ""
+  },
+  "CE-10": {
+    "id": "owner-CE-10",
+    "title": "Private chef serving a celebration dinner",
+    "creator": null,
+    "license": null,
+    "source": "owner-supplied (4:5 crop)",
+    "query": ""
   }
 }

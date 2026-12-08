@@ -1090,7 +1090,7 @@ def celebrate():
     conf = "".join(f'<i style="left:{x}%;top:{y}%;background:{c};transform:rotate({r});--rot2:{r};animation-delay:{n*0.6:.1f}s"></i>' for n, (x, y, c, r) in enumerate(confetti_spots))
     mile_ph = ph("CE-02", "CREATED", "40th and 50th birthday celebrations", "4/5")
     menu_h = "".join(f'<div class="item"><div class="line"><h3>{E(t)}</h3><span class="dots"></span><span>{"Separate" if tag == "Excursions" else "Included"}</span></div><p>{E(d)}</p></div>' for tag, t, d in INCLUDED)
-    team = [("SH-10", "PREF", "Chef plating dinner", "Private chef", "Your birthday dinner, cooked in your villa."),
+    team = [("CE-10", "PREF", "Private chef serving a celebration dinner on the villa terrace", "Private chef", "Your birthday dinner, cooked in your villa."),
             ("SH-14", "REAL", "Your personal concierge (the VA)", "Personal concierge", "Your point of contact from booking to departure."),
             ("SH-11", "PREF", "Driver holding the SUV door", "Driver", "Airport pickup, nights out, every stop in between."),
             ("SH-13", "PREF", "Security walking guests to the SUV", "Security", "Along for scheduled outings, so everyone can celebrate."),

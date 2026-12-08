@@ -806,7 +806,7 @@ GETAWAY = dict(slug="getaway", occasions=["Girls' trip", "Moms' getaway", "Birth
 
 def getaway():
     p = GETAWAY
-    team = [("SH-10", "PREF", "Chef plating dinner in the villa kitchen", "Private chef", "Dinner in the villa every night but one, planned around your dietary needs."),
+    team = [("GW-13", "PREF", "Private chef serving dinner to friends on the villa terrace", "Private chef", "Dinner in the villa every night but one, planned around your dietary needs."),
             ("SH-14", "REAL", "Headshot of your personal concierge (the VA)", "Personal concierge", "Your point of contact from booking to departure."),
             ("SH-11", "PREF", "Driver holding the SUV door for guests", "Driver", "Airport pickup, beach days, nights out. Always on time."),
             ("SH-13", "PREF", "Security walking guests to the SUV at night", "Security", "Along for scheduled outings, so you can enjoy the night."),

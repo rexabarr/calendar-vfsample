@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punta Cana Best Car Rental | Smooth PUJ Airport Pickup &amp; Zero Surprises</title>
+    <meta name="description" content="Trusted by American travelers for 8+ years. Curbside PUJ airport car rental in Punta Cana with clean SUVs, transparent all-in USD pricing, and 24/7 English-speaking local support.">
+
+    <!-- Figtree (interface) + IBM Plex Mono (prices, dates, flight details) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Play CDN: fine for the concept; build the CSS before launch -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        page: '#F7F4EE',
+                        raised: '#F0EBE2',
+                        line: 'rgba(24, 36, 55, 0.10)',
+                        ink: { DEFAULT: '#182437', 2: '#4A5466', 3: '#646B78' },
+                        mist: { DEFAULT: '#F3F1EC', 2: '#B9C2D0', 3: '#97A3B6' },
+                        navy: { DEFAULT: '#1B365D', dark: '#132744' },
+                        teal: { DEFAULT: '#0E7C86', light: '#E6F4F5' },
+                        sand: { DEFAULT: '#D4A359', dark: '#C8964D', light: '#FAF3E7' },
+                    },
+                    fontFamily: {
+                        sans: ['Figtree', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+                    },
+                    transitionTimingFunction: { DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+                    transitionDuration: { DEFAULT: '150ms' },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root { --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+        body { font-family: Figtree, system-ui, sans-serif; background: #F7F4EE; color: #182437; }
+        section[id] { scroll-margin-top: 64px; }
+        :focus-visible { outline: 2px solid #1B365D; outline-offset: 2px; }
+        .on-dark :focus-visible { outline-color: #D4A359; }
+
+        .h2 { font-size: 30px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
+        .lead { font-size: 17px; line-height: 1.6; color: #4A5466; }
+        @media (min-width: 640px) { .h2 { font-size: 40px; } }
+
+        .icon { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+        .star { width: 16px; height: 16px; fill: currentColor; }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; transition: background-color .15s var(--ease), color .15s var(--ease), box-shadow .15s var(--ease), transform .15s var(--ease); }
+        .btn:active { transform: scale(0.98); }
+        .btn-sm { height: 36px; padding: 0 16px; font-size: 14px; border-radius: 8px; }
+        .btn-lg { height: 48px; }
+        .btn-sand { background: #D4A359; color: #182437; }
+        .btn-sand:hover { background: #C8964D; }
+        .btn-ink { background: #182437; color: #fff; }
+        .btn-ink:hover { background: #1B365D; }
+        .btn-line { background: #fff; color: #182437; box-shadow: inset 0 0 0 1px rgba(24, 36, 55, 0.14); }
+        .btn-line:hover { background: #F7F4EE; }
+        .btn-on-dark { color: #F3F1EC; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+        .btn-on-dark:hover { background: rgba(255, 255, 255, 0.06); }
+
+        /* Form fields */
+        .field { width: 100%; height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(24, 36, 55, 0.14); background: #F7F4EE; font-size: 15px; color: #182437; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
+        .field::placeholder { color: #8A909B; }
+        .field:focus { outline: none; border-color: #1B365D; box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.12); }
+        .field[aria-invalid="true"] { border-color: #DC2626; }
+        select.field { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646B78' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+        .label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; color: #4A5466; }
+
+        /* Fleet filter */
+        .seg { height: 32px; padding: 0 14px; border-radius: 6px; font-size: 14px; font-weight: 500; color: #4A5466; transition: background-color .15s var(--ease), color .15s var(--ease); }
+        .seg:hover { color: #182437; }
+        .seg[aria-pressed="true"] { background: #fff; color: #182437; box-shadow: 0 1px 2px rgba(24, 36, 55, 0.08); }
+
+        /* Boarding-pass tear line: two halves with notches cut where they meet */
+        .ticket { --r: 12px; --cut: #0000 calc(var(--r) - 0.5px), #000 var(--r); filter: drop-shadow(0 0 1px rgba(24, 36, 55, 0.24)) drop-shadow(0 12px 24px rgba(24, 36, 55, 0.08)); }
+        .ticket-main, .ticket-stub { position: relative; background: #fff; -webkit-mask: var(--m); mask: var(--m); }
+        .ticket-main { --m: radial-gradient(circle var(--r) at 0 100%, var(--cut)) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 100%, var(--cut)) right / 51% 100% no-repeat; }
+        .ticket-stub { --m: radial-gradient(circle var(--r) at 0 0, var(--cut)) left / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 0, var(--cut)) right / 51% 100% no-repeat; }
+        .ticket-stub::before { content: ""; position: absolute; top: 0; left: calc(var(--r) + 8px); right: calc(var(--r) + 8px); height: 1px; background: repeating-linear-gradient(90deg, rgba(24, 36, 55, 0.3) 0 6px, transparent 6px 12px); }
+        @media (min-width: 1024px) {
+            .ticket-row .ticket-main { --m: radial-gradient(circle var(--r) at 100% 0, var(--cut)) top / 100% 51% no-repeat, radial-gradient(circle var(--r) at 100% 100%, var(--cut)) bottom / 100% 51% no-repeat; }
+            .ticket-row .ticket-stub { --m: radial-gradient(circle var(--r) at 0 0, var(--cut)) top / 100% 51% no-repeat, radial-gradient(circle var(--r) at 0 100%, var(--cut)) bottom / 100% 51% no-repeat; }
+            .ticket-row .ticket-stub::before { top: calc(var(--r) + 8px); bottom: calc(var(--r) + 8px); left: 0; right: auto; width: 1px; height: auto; background: repeating-linear-gradient(180deg, rgba(24, 36, 55, 0.3) 0 6px, transparent 6px 12px); }
+        }
+
+        /* FAQ */
+        summary { list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        .chev { transition: transform .18s var(--ease); }
+        details[open] .chev { transform: rotate(180deg); }
+
+        /* Booking dialog */
+        #bookingModal { width: min(36rem, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: transparent; overflow: auto; overscroll-behavior: contain; }
+        #bookingModal::backdrop { background: rgba(19, 39, 68, 0.6); backdrop-filter: blur(4px); }
+        #bookingModal[open] { animation: rise .26s var(--ease); }
+        #bookingModal[open]::backdrop { animation: fade .26s var(--ease); }
+        body:has(dialog[open]) { overflow: hidden; }
+        @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+        @keyframes fade { from { opacity: 0; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, ::backdrop { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- Line icons (lucide), used via <svg class="icon"><use href="#i-..."/></svg> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+        <symbol id="i-luggage" viewBox="0 0 24 24"><path d="M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14M10 20h4"/><circle cx="16" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    </svg>
+
+    <!-- =====================================================================
+         STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="sticky top-0 z-40 bg-page/95 backdrop-blur border-b border-line">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+            <!-- Brand Logo (Inline SVG Shield + Wordmark) -->
+            <a href="#" class="flex items-center gap-3 rounded-lg" aria-label="Punta Cana Best Car Rental, home">
+                <svg class="w-9 h-10 flex-shrink-0" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M60 4L112 22V64C112 96 89 117 60 128C31 117 8 96 8 64V22L60 4Z" fill="#1B365D"/>
+                    <path d="M60 10.5L105.5 26.2V64C105.5 92.2 85.4 111 60 121C34.6 111 14.5 92.2 14.5 64V26.2L60 10.5Z" stroke="#D4A359" stroke-width="2.6" fill="none"/>
+                    <defs>
+                        <clipPath id="shieldInnerClipNav">
+                            <path d="M60 12.5L103.5 27.5V64C103.5 90.8 84.3 109 60 118.8C35.7 109 16.5 90.8 16.5 64V27.5L60 12.5Z"/>
+                        </clipPath>
+                    </defs>
+                    <g clip-path="url(#shieldInnerClipNav)">
+                        <path d="M39 58C39 46.4 48.4 37 60 37C71.6 37 81 46.4 81 58" stroke="#D4A359" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M60 21L62 32H58L60 21Z" fill="#D4A359"/>
+                        <path d="M47 24L52 34L48.5 35.5L47 24Z" fill="#D4A359"/>
+                        <path d="M73 24L71.5 35.5L68 34L73 24Z" fill="#D4A359"/>
+                        <path d="M35 32L43 39.5L40.5 42L35 32Z" fill="#D4A359"/>
+                        <path d="M85 32L79.5 42L77 39.5L85 32Z" fill="#D4A359"/>
+                        <path d="M27 44L36.5 48L35 51L27 44Z" fill="#D4A359"/>
+                        <path d="M93 44L85 51L83.5 48L93 44Z" fill="#D4A359"/>
+                        <path d="M12 75C32 72 58 76 108 82V122H12V75Z" fill="#0E7C86"/>
+                        <path d="M12 84C36 86 58 96 74 122H42C32 104 22 94 12 90V84Z" fill="#1B365D"/>
+                        <path d="M12 93C32 97 50 106 62 122H12V93Z" fill="#1B365D"/>
+                        <g transform="translate(23, 52)">
+                            <path d="M6 20L10 10C11.5 6.5 15 4.5 19.5 4.5H45C49.5 4.5 53 6.8 55.5 10.5L60.5 16.5L70 19C73 19.8 74.5 22 74.5 25V31C74.5 32.8 73 34 71 34H66.5C66 28.5 61.5 24.5 56 24.5C50.5 24.5 46 28.5 45.5 34H25.5C25 28.5 20.5 24.5 15 24.5C9.5 24.5 5 28.5 4.5 34H3C1.5 34 0.5 32.8 0.5 31V24.5C0.5 22 2.5 20.5 6 20Z" fill="#FFFFFF"/>
+                            <path d="M13.5 16L16.5 9.5C17.2 8.2 18.5 7.5 20 7.5H30V16H13.5Z" fill="#1B365D"/>
+                            <path d="M33 7.5H44.5C47 7.5 49 8.8 50.5 11L54 16H33V7.5Z" fill="#1B365D"/>
+                            <rect x="64" y="21.5" width="7.5" height="3.2" rx="1.2" fill="#1B365D"/>
+                            <circle cx="15" cy="34" r="7.5" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="15" cy="34" r="3" fill="#FFFFFF"/>
+                            <circle cx="56" cy="34" r="7.5" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="56" cy="34" r="3" fill="#FFFFFF"/>
+                        </g>
+                    </g>
+                </svg>
+                <span class="leading-tight">
+                    <span class="block text-base font-semibold text-ink">Punta Cana</span>
+                    <span class="block text-[13px] text-ink-2">Best Car Rental</span>
+                </span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-[15px]" aria-label="Primary">
+                <a href="#fleet" class="text-ink-2 hover:text-ink transition-colors">Fleet</a>
+                <a href="#pickup" class="text-ink-2 hover:text-ink transition-colors">Airport pickup</a>
+                <a href="#why-us" class="text-ink-2 hover:text-ink transition-colors">Why us</a>
+                <a href="#reviews" class="text-ink-2 hover:text-ink transition-colors">Reviews</a>
+                <a href="#faq" class="text-ink-2 hover:text-ink transition-colors">FAQ</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <button type="button" data-book class="btn btn-sand btn-sm">Book now</button>
+                <button id="mobileMenuBtn" type="button" class="md:hidden w-10 h-10 inline-flex items-center justify-center rounded-lg text-ink hover:bg-raised transition-colors" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg id="menuIconOpen" class="icon"><use href="#i-menu"/></svg>
+                    <svg id="menuIconClose" class="icon hidden"><use href="#i-x"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" hidden class="md:hidden border-t border-line bg-page px-5 pt-2 pb-5">
+            <nav class="flex flex-col text-base" aria-label="Mobile">
+                <a href="#fleet" class="h-11 flex items-center text-ink">Fleet</a>
+                <a href="#pickup" class="h-11 flex items-center text-ink">Airport pickup</a>
+                <a href="#why-us" class="h-11 flex items-center text-ink">Why us</a>
+                <a href="#reviews" class="h-11 flex items-center text-ink">Reviews</a>
+                <a href="#faq" class="h-11 flex items-center text-ink">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             HERO: COPY, CURBSIDE PHOTO AND THE ARRIVAL-PASS QUOTE
+        ====================================================================== -->
+        <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 sm:pt-12 lg:pt-14">
+            <div class="grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-center">
+                <div class="lg:col-span-5">
+                    <h1 class="text-[40px] leading-[1.08] sm:text-5xl lg:text-[58px] lg:leading-[1.04] font-medium tracking-[-0.03em]">
+                        Your car is waiting at the PUJ curb
+                    </h1>
+                    <p class="mt-5 text-lg leading-[1.6] text-ink-2 max-w-[36rem]">
+                        Skip the counter lines and the insurance games. We meet you outside Terminal A or B with an inspected SUV, the keys, and the exact USD price you were quoted.
+                    </p>
+                    <a href="https://wa.me/18095550198" class="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-ink underline-offset-4 hover:underline">
+                        <svg class="icon text-ink-3"><use href="#i-message"/></svg>
+                        Questions first? WhatsApp our local team
+                    </a>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <!-- Add the photo as hero-puj-curbside.jpg next to this file -->
+                    <img src="hero-puj-curbside.jpg" width="2000" height="1333" fetchpriority="high"
+                         alt="A team member in a navy uniform hands car keys to a couple beside a silver Toyota RAV4 outside the palm-thatched terminal at Punta Cana International Airport"
+                         class="w-full aspect-[4/3] sm:aspect-[16/10] object-cover object-[65%_60%] rounded-[20px] bg-raised">
+                </div>
+            </div>
+
+            <!-- Quote: an arrival pass with a tear-off stub -->
+            <form id="heroQuoteForm" class="ticket ticket-row mt-8 lg:mt-10 grid lg:grid-cols-[1fr_320px]" aria-labelledby="quoteTitle">
+                <div class="ticket-main rounded-t-2xl lg:rounded-none lg:rounded-l-2xl p-6 lg:p-7">
+                    <div class="flex items-baseline justify-between gap-4">
+                        <h2 id="quoteTitle" class="text-lg font-semibold">Your all-in USD quote</h2>
+                        <p class="hidden sm:block font-mono text-xs text-ink-3">No card needed to request</p>
+                    </div>
+                    <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                        <label>
+                            <span class="label">Pickup location</span>
+                            <select id="quoteLocation" class="field">
+                                <option value="PUJ Airport Terminal A">PUJ Airport, Terminal A</option>
+                                <option value="PUJ Airport Terminal B">PUJ Airport, Terminal B</option>
+                                <option value="Bavaro/Cap Cana Resort Delivery">Resort delivery, Bávaro or Cap Cana</option>
+                            </select>
+                        </label>
+                        <label>
+                            <span class="label">Vehicle</span>
+                            <select id="quoteVehicle" class="field"></select>
+                        </label>
+                        <label>
+                            <span class="label">Pickup date</span>
+                            <input type="date" id="quotePickupDate" required class="field">
+                        </label>
+                        <label>
+                            <span class="label">Return date</span>
+                            <input type="date" id="quoteReturnDate" required class="field">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="ticket-stub rounded-b-2xl lg:rounded-none lg:rounded-r-2xl p-6 lg:p-7 flex flex-col justify-between gap-6">
+                    <div>
+                        <p class="text-[13px] font-medium text-ink-2">Estimated total, <span id="quoteDaysLabel">5 days</span></p>
+                        <p class="mt-1 flex items-baseline gap-2">
+                            <span id="quoteTotalDisplay" class="text-[40px] leading-none font-medium tabular-nums tracking-[-0.02em]">$325</span>
+                            <span class="font-mono text-xs text-ink-3">USD</span>
+                        </p>
+                        <p id="quoteNote" class="mt-2 text-[13px] text-ink-3">Includes curbside handoff at PUJ</p>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-sand btn-lg w-full">
+                            Request reservation
+                            <svg class="icon"><use href="#i-arrow"/></svg>
+                        </button>
+                        <p class="mt-3 text-center text-[13px] text-ink-3">Free cancellation up to 24 hrs before pickup</p>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- =====================================================================
+             TRUST CREDENTIALS
+        ====================================================================== -->
+        <section aria-label="Why travelers book with us" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <li class="flex gap-3 lg:border-l lg:border-line lg:pl-6 lg:first:border-0 lg:first:pl-0">
+                    <svg class="icon mt-0.5 text-ink-3"><use href="#i-shield"/></svg>
+                    <div>
+                        <h3 class="text-[15px] font-semibold">8+ years in Punta Cana</h3>
+                        <p class="mt-1 text-sm leading-[1.5] text-ink-2">A local reputation built on repeat US travelers</p>
+                    </div>
+                </li>
+                <li class="flex gap-3 lg:border-l lg:border-line lg:pl-6">
+                    <svg class="icon mt-0.5 text-ink-3"><use href="#i-pin"/></svg>
+                    <div>
+                        <h3 class="text-[15px] font-semibold">Curbside PUJ handoff</h3>
+                        <p class="mt-1 text-sm leading-[1.5] text-ink-2">Meet our team right outside Terminal A or B, no shuttle wait</p>
+                    </div>
+                </li>
+                <li class="flex gap-3 lg:border-l lg:border-line lg:pl-6">
+                    <svg class="icon mt-0.5 text-ink-3"><use href="#i-receipt"/></svg>
+                    <div>
+                        <h3 class="text-[15px] font-semibold">One all-in USD price</h3>
+                        <p class="mt-1 text-sm leading-[1.5] text-ink-2">The price you're quoted is the price you pay at the curb</p>
+                    </div>
+                </li>
+                <li class="flex gap-3 lg:border-l lg:border-line lg:pl-6">
+                    <svg class="icon mt-0.5 text-ink-3"><use href="#i-message"/></svg>
+                    <div>
+                        <h3 class="text-[15px] font-semibold">24/7 local support</h3>
+                        <p class="mt-1 text-sm leading-[1.5] text-ink-2">WhatsApp or call our English-speaking team directly</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- =====================================================================
+             FLEET (cards rendered by script from fleetData)
+        ====================================================================== -->
+        <section id="fleet" class="border-t border-line">
+            <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
+                <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                    <div class="max-w-2xl">
+                        <h2 class="h2">Clean, inspected cars ready at PUJ</h2>
+                        <p class="lead mt-3">Every car is cleaned, mechanically inspected and running cold A/C before you land. Choose the one that fits your trip.</p>
+                    </div>
+                    <div role="group" aria-label="Filter vehicles" class="inline-flex self-start md:self-auto gap-1 rounded-[10px] bg-raised p-1">
+                        <button type="button" class="seg fleet-filter" data-filter="all" aria-pressed="true">All</button>
+                        <button type="button" class="seg fleet-filter" data-filter="suv" aria-pressed="false">SUVs</button>
+                        <button type="button" class="seg fleet-filter" data-filter="economy" aria-pressed="false">Economy</button>
+                        <button type="button" class="seg fleet-filter" data-filter="van" aria-pressed="false">Vans</button>
+                    </div>
+                </div>
+
+                <div id="fleetGrid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             HOW AIRPORT PICKUP WORKS (ARRIVAL TIMELINE)
+        ====================================================================== -->
+        <section id="pickup" class="bg-white border-y border-line">
+            <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
+                <div class="max-w-2xl">
+                    <h2 class="h2">How PUJ airport pickup works</h2>
+                    <p class="lead mt-3">No off-site shuttle and no 45-minute counter line. We've refined our handoff over 8+ years so you're on the highway to your resort in minutes.</p>
+                </div>
+
+                <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+                    <li>
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full border-[1.5px] border-ink"></span>
+                            <span class="hidden md:block h-px flex-1 bg-line"></span>
+                        </div>
+                        <p class="mt-5 font-mono text-xs text-ink-3">Before you fly</p>
+                        <h3 class="mt-2 text-lg font-semibold">Book online in clear USD</h3>
+                        <p class="mt-2 text-[15px] leading-[1.6] text-ink-2">Choose your car and share your flight number. You get a written confirmation with your exact all-in USD rate, with no add-ons later.</p>
+                    </li>
+                    <li>
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full border-[1.5px] border-ink"></span>
+                            <span class="hidden md:block h-px flex-1 bg-line"></span>
+                        </div>
+                        <p class="mt-5 font-mono text-xs text-ink-3">When you land</p>
+                        <h3 class="mt-2 text-lg font-semibold">Meet us curbside at PUJ</h3>
+                        <p class="mt-2 text-[15px] leading-[1.6] text-ink-2">We track your flight. When you clear customs at Terminal A or B, a uniformed team member is waiting in the pickup lane with a sign showing your name.</p>
+                    </li>
+                    <li>
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sand"></span>
+                        </div>
+                        <p class="mt-5 font-mono text-xs text-ink-3">At the curb</p>
+                        <h3 class="mt-2 text-lg font-semibold">Walk around, then drive</h3>
+                        <p class="mt-2 text-[15px] leading-[1.6] text-ink-2">We do a quick 3-minute walk-around together, hand you the keys, and send your resort's location pin on WhatsApp.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             "ZERO SURPRISES" COMPARISON
+        ====================================================================== -->
+        <section id="why-us" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
+            <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+                <div class="lg:col-span-5">
+                    <h2 class="h2">Straightforward rentals. No fine-print games</h2>
+                    <p class="lead mt-4">Many travelers tell us their biggest worry about renting a car in Punta Cana is a mandatory $40/day insurance charge at the counter. We built our business to be the exact opposite.</p>
+                    <p class="lead mt-4">For more than 8 years we've treated every guest like a neighbor visiting the island: honest advice, reliable cars, and a direct line to the local owner whenever you need a hand.</p>
+                    <button type="button" data-book class="btn btn-ink mt-8">
+                        Lock in your all-in rate
+                        <svg class="icon"><use href="#i-arrow"/></svg>
+                    </button>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="grid grid-cols-2 md:grid-cols-[120px_1fr_1fr] rounded-2xl border border-line bg-white text-[15px] leading-[1.5]">
+                        <div class="hidden md:block"></div>
+                        <div class="px-4 sm:px-5 py-4 font-semibold">Punta Cana Best Car Rental</div>
+                        <div class="px-4 sm:px-5 py-4 font-medium text-ink-3">Typical airport counter</div>
+
+                        <div class="col-span-2 md:col-span-1 px-4 sm:px-5 pt-4 md:pb-4 border-t border-line font-mono text-xs text-ink-3">Price</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line"><svg class="icon mt-0.5 text-teal"><use href="#i-check"/></svg>Insurance options explained in plain English before you book</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line text-ink-3"><svg class="icon mt-0.5"><use href="#i-x"/></svg>Low online rates that triple at the desk with mandatory add-ons</div>
+
+                        <div class="col-span-2 md:col-span-1 px-4 sm:px-5 pt-4 md:pb-4 border-t border-line font-mono text-xs text-ink-3">Pickup</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line"><svg class="icon mt-0.5 text-teal"><use href="#i-check"/></svg>Curbside at Terminal A or B, no shuttle</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line text-ink-3"><svg class="icon mt-0.5"><use href="#i-x"/></svg>Shuttle to an off-airport lot, then a 45-minute line</div>
+
+                        <div class="col-span-2 md:col-span-1 px-4 sm:px-5 pt-4 md:pb-4 border-t border-line font-mono text-xs text-ink-3">Your car</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line"><svg class="icon mt-0.5 text-teal"><use href="#i-check"/></svg>The model class you booked, inspected, with cold A/C</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line text-ink-3"><svg class="icon mt-0.5"><use href="#i-x"/></svg>Downgraded if your flight is delayed</div>
+
+                        <div class="col-span-2 md:col-span-1 px-4 sm:px-5 pt-4 md:pb-4 border-t border-line font-mono text-xs text-ink-3">Late flight</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line"><svg class="icon mt-0.5 text-teal"><use href="#i-check"/></svg>We track your flight and wait for you, free</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line text-ink-3"><svg class="icon mt-0.5"><use href="#i-x"/></svg>Reservation canceled if your flight is delayed</div>
+
+                        <div class="col-span-2 md:col-span-1 px-4 sm:px-5 pt-4 md:pb-4 border-t border-line font-mono text-xs text-ink-3">Help</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line"><svg class="icon mt-0.5 text-teal"><use href="#i-check"/></svg>WhatsApp and phone straight to the local owner</div>
+                        <div class="flex gap-2.5 px-4 sm:px-5 py-4 md:border-t border-line text-ink-3"><svg class="icon mt-0.5"><use href="#i-x"/></svg>Automated phone trees and call centers</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TRAVELER REVIEWS (placeholders: swap in real reviews)
+        ====================================================================== -->
+        <section id="reviews" class="bg-white border-y border-line">
+            <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
+                <div class="max-w-2xl">
+                    <h2 class="h2">What our guests say</h2>
+                    <p class="lead mt-3">Feedback from American families, couples and business travelers who rented with us at Punta Cana International Airport.</p>
+                </div>
+
+                <div class="mt-12 grid gap-6 lg:grid-cols-12">
+                    <figure class="lg:col-span-7 flex flex-col justify-between rounded-2xl bg-page p-7 sm:p-10">
+                        <div>
+                            <div class="flex gap-0.5 text-sand" role="img" aria-label="Rated 5 out of 5">
+                                <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                            </div>
+                            <blockquote class="mt-6 text-xl sm:text-2xl lg:text-[28px] leading-[1.45] tracking-[-0.01em]">
+                                “Walked out of Terminal B and their rep was right there with our name on a sign. Our Hyundai Tucson was spotless, the A/C was ice cold, and we paid the exact USD amount quoted online. Easily the smoothest rental I've had in the Caribbean.”
+                            </blockquote>
+                        </div>
+                        <figcaption class="mt-8">
+                            <p class="text-[15px] font-semibold">Mark &amp; Sarah T.</p>
+                            <p class="mt-0.5 font-mono text-xs text-ink-3">Austin, Texas · Hyundai Tucson</p>
+                        </figcaption>
+                    </figure>
+
+                    <div class="lg:col-span-5 grid gap-6">
+                        <figure class="flex flex-col justify-between rounded-2xl border border-line p-6 sm:p-7">
+                            <div>
+                                <div class="flex gap-0.5 text-sand" role="img" aria-label="Rated 5 out of 5">
+                                    <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                                </div>
+                                <blockquote class="mt-4 text-base leading-[1.6]">
+                                    “Our flight out of Columbus was delayed two hours and I was worried we'd lose our 7-seater. They messaged me on WhatsApp before we even landed to say they were tracking it and waiting. Drop-off at departure took 2 minutes.”
+                                </blockquote>
+                            </div>
+                            <figcaption class="mt-6">
+                                <p class="text-[15px] font-semibold">David K.</p>
+                                <p class="mt-0.5 font-mono text-xs text-ink-3">Columbus, Ohio · Kia Sorento</p>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="flex flex-col justify-between rounded-2xl border border-line p-6 sm:p-7">
+                            <div>
+                                <div class="flex gap-0.5 text-sand" role="img" aria-label="Rated 5 out of 5">
+                                    <svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg><svg class="star"><use href="#i-star"/></svg>
+                                </div>
+                                <blockquote class="mt-4 text-base leading-[1.6]">
+                                    “We've been coming to Cap Cana for four years and this is the only company we use now. Honest, straightforward people. The RAV4 drove like new and they even recommended a great local beach spot near Macao.”
+                                </blockquote>
+                            </div>
+                            <figcaption class="mt-6">
+                                <p class="text-[15px] font-semibold">Jennifer R.</p>
+                                <p class="mt-0.5 font-mono text-xs text-ink-3">Rochester, New York · Toyota RAV4</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             FAQ (native details: one open at a time via name="faq")
+        ====================================================================== -->
+        <section id="faq" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-20 sm:py-24">
+            <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+                <div class="lg:col-span-4">
+                    <h2 class="h2">Frequently asked questions</h2>
+                    <p class="lead mt-3">Straight answers to what American travelers ask most before driving in Punta Cana.</p>
+                    <a href="https://wa.me/18095550198" class="mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-ink underline-offset-4 hover:underline">
+                        <svg class="icon text-ink-3"><use href="#i-message"/></svg>
+                        Ask us on WhatsApp
+                    </a>
+                </div>
+
+                <div class="lg:col-span-8 border-t border-line">
+                    <details name="faq" class="border-b border-line">
+                        <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer text-[17px] font-medium">
+                            Can I drive in Punta Cana with my US driver's license?
+                            <svg class="icon chev text-ink-3"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p class="pb-6 pr-10 text-[15px] leading-[1.65] text-ink-2">Yes. A valid US or Canadian driver's license is accepted in the Dominican Republic for tourist stays of up to 90 days. You don't need an International Driving Permit, just your physical license and passport.</p>
+                    </details>
+                    <details name="faq" class="border-b border-line">
+                        <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer text-[17px] font-medium">
+                            How does curbside pickup at PUJ work?
+                            <svg class="icon chev text-ink-3"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p class="pb-6 pr-10 text-[15px] leading-[1.65] text-ink-2">Once you clear customs and step outside Terminal A or B, look for our uniformed team member holding a sign with your name. We walk you straight to your car right outside the terminal. No shuttle bus, no counter line.</p>
+                    </details>
+                    <details name="faq" class="border-b border-line">
+                        <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer text-[17px] font-medium">
+                            What about insurance and the security deposit?
+                            <svg class="icon chev text-ink-3"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p class="pb-6 pr-10 text-[15px] leading-[1.65] text-ink-2">Basic third-party liability is included in your rate, and you can add our full zero-deductible coverage if you want complete peace of mind. The security deposit is modest, stated in your confirmation email, and released promptly when you return the car.</p>
+                    </details>
+                    <details name="faq" class="border-b border-line">
+                        <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer text-[17px] font-medium">
+                            Are the roads easy to drive in Punta Cana?
+                            <svg class="icon chev text-ink-3"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p class="pb-6 pr-10 text-[15px] leading-[1.65] text-ink-2">Yes. The main highways from PUJ to Bávaro, Cap Cana, Uvero Alto and Bayahibe are modern, paved and well marked, much like US highways. Google Maps and Waze work well here, and we're a WhatsApp message away if you want local route tips.</p>
+                    </details>
+                    <details name="faq" class="border-b border-line">
+                        <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer text-[17px] font-medium">
+                            What happens if my flight into PUJ is delayed?
+                            <svg class="icon chev text-ink-3"><use href="#i-chevron"/></svg>
+                        </summary>
+                        <p class="pb-6 pr-10 text-[15px] leading-[1.65] text-ink-2">We monitor your flight number in real time. Whether you land 20 minutes early or 4 hours late, your car is held at no extra charge and we adjust your curbside pickup automatically.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             READY TO BOOK
+        ====================================================================== -->
+        <section class="on-dark bg-navy text-mist">
+            <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-20 flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+                <div class="max-w-xl">
+                    <h2 class="h2">Ready for an easy arrival in Punta Cana?</h2>
+                    <p class="mt-3 text-[17px] leading-[1.6] text-mist-2">Reserve your car online in 60 seconds, or message our English-speaking local team on WhatsApp.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button type="button" data-book class="btn btn-sand btn-lg">Request reservation</button>
+                    <a href="https://wa.me/18095550198" class="btn btn-on-dark btn-lg">
+                        <svg class="icon"><use href="#i-message"/></svg>
+                        WhatsApp +1 (809) 555-0198
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="on-dark bg-navy text-mist-2 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-14 pb-10">
+            <div class="grid gap-10 md:grid-cols-12 pb-10 border-b border-white/10">
+                <div class="md:col-span-5">
+                    <a href="#" class="inline-flex items-center gap-3 rounded-lg" aria-label="Punta Cana Best Car Rental, home">
+                        <svg class="w-9 h-10 flex-shrink-0" viewBox="0 0 120 132" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M60 4L112 22V64C112 96 89 117 60 128C31 117 8 96 8 64V22L60 4Z" fill="#132744"/>
+                            <path d="M60 10.5L105.5 26.2V64C105.5 92.2 85.4 111 60 121C34.6 111 14.5 92.2 14.5 64V26.2L60 10.5Z" stroke="#D4A359" stroke-width="2.6" fill="none"/>
+                            <defs>
+                                <clipPath id="shieldInnerClipFooter">
+                                    <path d="M60 12.5L103.5 27.5V64C103.5 90.8 84.3 109 60 118.8C35.7 109 16.5 90.8 16.5 64V27.5L60 12.5Z"/>
+                                </clipPath>
+                            </defs>
+                            <g clip-path="url(#shieldInnerClipFooter)">
+                                <path d="M39 58C39 46.4 48.4 37 60 37C71.6 37 81 46.4 81 58" stroke="#D4A359" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M60 21L62 32H58L60 21Z" fill="#D4A359"/>
+                                <path d="M47 24L52 34L48.5 35.5L47 24Z" fill="#D4A359"/>
+                                <path d="M73 24L71.5 35.5L68 34L73 24Z" fill="#D4A359"/>
+                                <path d="M35 32L43 39.5L40.5 42L35 32Z" fill="#D4A359"/>
+                                <path d="M85 32L79.5 42L77 39.5L85 32Z" fill="#D4A359"/>
+                                <path d="M12 75C32 72 58 76 108 82V122H12V75Z" fill="#0E7C86"/>
+                                <path d="M12 84C36 86 58 96 74 122H42C32 104 22 94 12 90V84Z" fill="#1B365D"/>
+                                <g transform="translate(23, 52)">
+                                    <path d="M6 20L10 10C11.5 6.5 15 4.5 19.5 4.5H45C49.5 4.5 53 6.8 55.5 10.5L60.5 16.5L70 19C73 19.8 74.5 22 74.5 25V31C74.5 32.8 73 34 71 34H66.5C66 28.5 61.5 24.5 56 24.5C50.5 24.5 46 28.5 45.5 34H25.5C25 28.5 20.5 24.5 15 24.5C9.5 24.5 5 28.5 4.5 34H3C1.5 34 0.5 32.8 0.5 31V24.5C0.5 22 2.5 20.5 6 20Z" fill="#FFFFFF"/>
+                                    <path d="M13.5 16L16.5 9.5C17.2 8.2 18.5 7.5 20 7.5H30V16H13.5Z" fill="#1B365D"/>
+                                    <path d="M33 7.5H44.5C47 7.5 49 8.8 50.5 11L54 16H33V7.5Z" fill="#1B365D"/>
+                                    <circle cx="15" cy="34" r="7.5" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="15" cy="34" r="3" fill="#FFFFFF"/>
+                                    <circle cx="56" cy="34" r="7.5" fill="#1B365D" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="56" cy="34" r="3" fill="#FFFFFF"/>
+                                </g>
+                            </g>
+                        </svg>
+                        <span class="leading-tight">
+                            <span class="block text-base font-semibold text-mist">Punta Cana</span>
+                            <span class="block text-[13px] text-mist-2">Best Car Rental</span>
+                        </span>
+                    </a>
+                    <p class="mt-4 max-w-sm text-[15px] leading-[1.6]">8+ years of reliable, transparent car rentals for American travelers visiting Punta Cana. Clean SUVs, curbside PUJ pickup, and zero surprises.</p>
+                </div>
+
+                <nav class="md:col-span-3" aria-label="Footer">
+                    <h3 class="text-sm font-semibold text-mist">Quick links</h3>
+                    <ul class="mt-4 space-y-2.5 text-[15px]">
+                        <li><a href="#fleet" class="hover:text-mist transition-colors">Our fleet</a></li>
+                        <li><a href="#pickup" class="hover:text-mist transition-colors">PUJ airport pickup</a></li>
+                        <li><a href="#why-us" class="hover:text-mist transition-colors">Zero surprises guarantee</a></li>
+                        <li><a href="#reviews" class="hover:text-mist transition-colors">Traveler reviews</a></li>
+                        <li><a href="#faq" class="hover:text-mist transition-colors">Driving in Punta Cana FAQ</a></li>
+                    </ul>
+                </nav>
+
+                <div class="md:col-span-4">
+                    <h3 class="text-sm font-semibold text-mist">Service area and support</h3>
+                    <p class="mt-4 text-[15px] leading-[1.6]">Curbside service at Terminal A and Terminal B of Punta Cana International Airport (PUJ), plus delivery to resorts in Bávaro, Cap Cana and Uvero Alto.</p>
+                    <ul class="mt-4 space-y-2.5 text-[15px]">
+                        <li><a href="https://wa.me/18095550198" class="inline-flex items-center gap-2.5 hover:text-mist transition-colors"><svg class="icon text-mist-3"><use href="#i-message"/></svg>WhatsApp +1 (809) 555-0198</a></li>
+                        <li><a href="tel:+18095550198" class="inline-flex items-center gap-2.5 hover:text-mist transition-colors"><svg class="icon text-mist-3"><use href="#i-phone"/></svg>Call +1 (809) 555-0198</a></li>
+                        <li><a href="mailto:bookings@puntacanabestcarrental.com" class="inline-flex items-center gap-2.5 hover:text-mist transition-colors break-all"><svg class="icon text-mist-3"><use href="#i-mail"/></svg>bookings@puntacanabestcarrental.com</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between gap-2 text-[13px] text-mist-3">
+                <p>&copy; <span id="currentYear"></span> Punta Cana Best Car Rental. All rights reserved.</p>
+                <p>Serving Punta Cana, Dominican Republic, since 2018</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         RESERVATION DIALOG
+    ====================================================================== -->
+    <dialog id="bookingModal" class="ticket" aria-labelledby="modalTitle">
+        <button type="button" data-close class="absolute right-3 top-3 z-10 w-9 h-9 inline-flex items-center justify-center rounded-lg text-ink-3 hover:text-ink hover:bg-raised transition-colors" aria-label="Close">
+            <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+
+        <!-- Form view -->
+        <form id="reservationForm" novalidate>
+            <div class="ticket-main rounded-t-2xl p-6 sm:p-8">
+                <h2 id="modalTitle" class="pr-10 text-xl font-semibold">Request your reservation</h2>
+                <p class="mt-1 text-sm text-ink-2">No payment today. We'll confirm by email and WhatsApp.</p>
+
+                <p id="formErrorBanner" role="alert" hidden class="mt-5 rounded-lg bg-[#FDF2F2] px-4 py-3 text-sm text-[#B42318]">
+                    Please fix the highlighted fields. Your return date needs to be after your pickup date.
+                </p>
+
+                <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                    <label class="sm:col-span-2">
+                        <span class="label">Vehicle</span>
+                        <select id="modalVehicle" class="field"></select>
+                    </label>
+                    <label class="sm:col-span-2">
+                        <span class="label">Pickup location</span>
+                        <select id="modalLocation" class="field">
+                            <option value="PUJ Airport Terminal A">PUJ Airport, Terminal A</option>
+                            <option value="PUJ Airport Terminal B">PUJ Airport, Terminal B</option>
+                            <option value="Bavaro/Cap Cana Resort Delivery">Resort delivery, Bávaro or Cap Cana</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span class="label">Pickup date</span>
+                        <input type="date" id="modalPickupDate" required class="field">
+                    </label>
+                    <label>
+                        <span class="label">Return date</span>
+                        <input type="date" id="modalReturnDate" required class="field">
+                    </label>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-line grid gap-4 sm:grid-cols-2">
+                    <label class="sm:col-span-2">
+                        <span class="label">Full name</span>
+                        <input type="text" id="modalName" required autocomplete="name" placeholder="John Miller" class="field">
+                    </label>
+                    <label>
+                        <span class="label">Email</span>
+                        <input type="email" id="modalEmail" required autocomplete="email" placeholder="john@example.com" class="field">
+                    </label>
+                    <label>
+                        <span class="label">Phone or WhatsApp</span>
+                        <input type="tel" id="modalPhone" required autocomplete="tel" placeholder="+1 555 234 5678" class="field">
+                    </label>
+                    <label class="sm:col-span-2">
+                        <span class="label">Flight number (optional, for free delay tracking)</span>
+                        <input type="text" id="modalFlight" placeholder="AA 1234" class="field">
+                    </label>
+                </div>
+            </div>
+
+            <div class="ticket-stub rounded-b-2xl px-6 sm:px-8 py-6">
+                <div class="flex items-end justify-between gap-4">
+                    <div>
+                        <p class="text-[13px] font-medium text-ink-2">Estimated all-in total</p>
+                        <p id="modalDaysSummary" class="mt-1 font-mono text-xs text-ink-3">5 days · basic liability included</p>
+                    </div>
+                    <p class="flex items-baseline gap-2">
+                        <span id="modalTotalDisplay" class="text-3xl font-medium tabular-nums tracking-[-0.02em]">$325</span>
+                        <span class="font-mono text-xs text-ink-3">USD</span>
+                    </p>
+                </div>
+                <button type="submit" class="btn btn-sand btn-lg w-full mt-5">Send reservation request</button>
+            </div>
+        </form>
+
+        <!-- Confirmation view -->
+        <div id="modalConfirmation" hidden>
+            <div class="ticket-main rounded-t-2xl p-6 sm:p-8">
+                <span class="w-11 h-11 rounded-full bg-teal-light text-teal inline-flex items-center justify-center">
+                    <svg class="icon"><use href="#i-check"/></svg>
+                </span>
+                <h2 id="confirmTitle" tabindex="-1" class="mt-5 pr-10 text-xl font-semibold focus:outline-none">Request received, <span id="confirmName">traveler</span></h2>
+                <p class="mt-1 text-[15px] leading-[1.6] text-ink-2">Our local team will message you shortly on WhatsApp and email to confirm your curbside pickup.</p>
+
+                <dl class="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-sm">
+                    <dt class="text-ink-3">Reference</dt>
+                    <dd id="confirmRef" class="text-right font-mono">PC-8492</dd>
+                    <dt class="text-ink-3">Vehicle</dt>
+                    <dd id="confirmVehicle" class="text-right">Hyundai Tucson</dd>
+                    <dt class="text-ink-3">Pickup</dt>
+                    <dd id="confirmLocation" class="text-right">PUJ Airport Terminal A</dd>
+                    <dt class="text-ink-3">Dates</dt>
+                    <dd id="confirmDates" class="text-right font-mono">May 10 – May 15</dd>
+                </dl>
+            </div>
+
+            <div class="ticket-stub rounded-b-2xl px-6 sm:px-8 py-6">
+                <div class="flex items-baseline justify-between gap-4">
+                    <p class="text-[13px] font-medium text-ink-2">Estimated all-in total</p>
+                    <p class="flex items-baseline gap-2">
+                        <span id="confirmTotal" class="text-3xl font-medium tabular-nums tracking-[-0.02em]">$325</span>
+                        <span class="font-mono text-xs text-ink-3">USD</span>
+                    </p>
+                </div>
+                <button type="button" data-close class="btn btn-ink btn-lg w-full mt-5">Done</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- =====================================================================
+         APPLICATION JAVASCRIPT
+    ====================================================================== -->
+    <script>
+        // 1. Fleet data: the single source for cards, vehicle menus and daily rates
+        const fleetData = [
+            {
+                id: 'tucson',
+                name: 'Hyundai Tucson',
+                category: 'suv',
+                categoryLabel: 'Compact SUV',
+                rate: 65,
+                passengers: 5,
+                luggage: 3,
+                popular: true,
+                description: 'Our #1 choice for couples and small families. Smooth highway ride, elevated view, and generous trunk space.',
+                svgType: 'suv'
+            },
+            {
+                id: 'rav4',
+                name: 'Toyota RAV4',
+                category: 'suv',
+                categoryLabel: 'Midsize SUV',
+                rate: 72,
+                passengers: 5,
+                luggage: 4,
+                popular: false,
+                description: 'Legendary reliability with crisp A/C and Apple CarPlay/Android Auto for easy navigation around Bávaro and Cap Cana.',
+                svgType: 'suv'
+            },
+            {
+                id: 'sorento',
+                name: 'Kia Sorento 7-Seater',
+                category: 'suv',
+                categoryLabel: '7-passenger SUV',
+                rate: 88,
+                passengers: 7,
+                luggage: 4,
+                popular: true,
+                description: 'Spacious 3-row comfort for families or golf groups, with plenty of room for clubs, strollers, and suitcases.',
+                svgType: 'large-suv'
+            },
+            {
+                id: 'rio',
+                name: 'Kia Rio Sedan',
+                category: 'economy',
+                categoryLabel: 'Economy sedan',
+                rate: 45,
+                passengers: 5,
+                luggage: 2,
+                popular: false,
+                description: 'Nimble, fuel-efficient, and easy to park. Ideal for solo travelers or couples exploring local beaches and restaurants.',
+                svgType: 'sedan'
+            },
+            {
+                id: 'staria',
+                name: 'Hyundai Staria 9-Seater',
+                category: 'van',
+                categoryLabel: 'Family van',
+                rate: 115,
+                passengers: 9,
+                luggage: 6,
+                popular: false,
+                description: 'Modern, comfortable group van with dual-zone A/C so everyone rides together without booking two cars.',
+                svgType: 'van'
+            },
+            {
+                id: 'wrangler',
+                name: 'Jeep Wrangler Unlimited',
+                category: 'suv',
+                categoryLabel: 'Adventure 4x4',
+                rate: 105,
+                passengers: 5,
+                luggage: 3,
+                popular: false,
+                description: 'Iconic coastal cruiser built for exploring Macao Beach, cenotes, and scenic island roads.',
+                svgType: 'jeep'
+            }
+        ];
+
+        // Vehicle illustrations; wheel rims match the card's raised background
+        const RIM = '#F0EBE2';
+        function getVehicleSVG(type) {
+            if (type === 'sedan') {
+                return `
+                <svg viewBox="0 0 280 120" class="w-full h-28 mx-auto" fill="none" aria-hidden="true">
+                    <ellipse cx="140" cy="102" rx="108" ry="8" fill="#1B365D" fill-opacity="0.08"/>
+                    <path d="M36 74L58 50C66 41 78 36 92 36H168C184 36 196 42 208 52L236 60C246 63 252 70 252 79V88C252 92 248 95 244 95H228C226 81 214 71 200 71C186 71 174 81 172 95H108C106 81 94 71 80 71C66 71 54 81 52 95H38C32 95 28 91 28 85V80C28 76 31 74 36 74Z" fill="#1B365D"/>
+                    <path d="M72 58L86 43H130V58H72Z" fill="#E6F4F5"/>
+                    <path d="M138 43H166C177 43 186 47 195 58H138V43Z" fill="#E6F4F5"/>
+                    <rect x="234" y="68" width="14" height="6" rx="3" fill="#D4A359"/>
+                    <circle cx="80" cy="95" r="18" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                    <circle cx="80" cy="95" r="7" fill="#D4A359"/>
+                    <circle cx="200" cy="95" r="18" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                    <circle cx="200" cy="95" r="7" fill="#D4A359"/>
+                </svg>`;
+            }
+            if (type === 'van') {
+                return `
+                <svg viewBox="0 0 280 120" class="w-full h-28 mx-auto" fill="none" aria-hidden="true">
+                    <ellipse cx="140" cy="102" rx="114" ry="8" fill="#1B365D" fill-opacity="0.08"/>
+                    <path d="M32 34C32 28 38 24 46 24H192C210 24 224 34 236 52L248 64C252 68 254 73 254 79V88C254 92 250 95 245 95H228C226 81 214 71 200 71C186 71 174 81 172 95H104C102 81 90 71 76 71C62 71 50 81 48 95H38C33 95 30 91 30 86V34H32Z" fill="#0E7C86"/>
+                    <rect x="44" y="34" width="44" height="22" rx="4" fill="#E6F4F5"/>
+                    <rect x="96" y="34" width="52" height="22" rx="4" fill="#E6F4F5"/>
+                    <path d="M156 34H192C203 34 212 40 220 56H156V34Z" fill="#E6F4F5"/>
+                    <rect x="236" y="68" width="14" height="6" rx="3" fill="#D4A359"/>
+                    <circle cx="76" cy="95" r="18" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                    <circle cx="76" cy="95" r="7" fill="#D4A359"/>
+                    <circle cx="200" cy="95" r="18" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                    <circle cx="200" cy="95" r="7" fill="#D4A359"/>
+                </svg>`;
+            }
+            if (type === 'jeep') {
+                return `
+                <svg viewBox="0 0 280 120" class="w-full h-28 mx-auto" fill="none" aria-hidden="true">
+                    <ellipse cx="140" cy="102" rx="110" ry="8" fill="#1B365D" fill-opacity="0.08"/>
+                    <rect x="22" y="46" width="14" height="36" rx="5" fill="#2B3440"/>
+                    <path d="M36 32C36 28 39 25 44 25H168C173 25 177 28 179 33L188 55H242C248 55 252 60 252 66V86C252 91 248 95 243 95H228C226 80 214 69 198 69C182 69 170 80 168 95H108C106 80 94 69 78 69C62 69 50 80 48 95H40C37 95 36 92 36 88V32Z" fill="#1B365D"/>
+                    <rect x="48" y="34" width="48" height="22" rx="3" fill="#E6F4F5"/>
+                    <path d="M106 34H166L174 56H106V34Z" fill="#E6F4F5"/>
+                    <circle cx="242" cy="66" r="5" fill="#D4A359"/>
+                    <circle cx="78" cy="95" r="20" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                    <circle cx="78" cy="95" r="8" fill="#D4A359"/>
+                    <circle cx="198" cy="95" r="20" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                    <circle cx="198" cy="95" r="8" fill="#D4A359"/>
+                </svg>`;
+            }
+            // Default SUV / Large SUV
+            const bodyColor = type === 'large-suv' ? '#1B365D' : '#0E7C86';
+            return `
+            <svg viewBox="0 0 280 120" class="w-full h-28 mx-auto" fill="none" aria-hidden="true">
+                <ellipse cx="140" cy="102" rx="112" ry="8" fill="#1B365D" fill-opacity="0.08"/>
+                <path d="M34 62L48 38C53 30 62 26 74 26H172C184 26 194 31 203 41L216 54L242 60C249 62 254 68 254 76V87C254 91 250 95 245 95H228C226 80 214 70 199 70C184 70 172 80 170 95H108C106 80 94 70 79 70C64 70 52 80 50 95H38C33 95 29 91 29 86V70C29 66 31 64 34 62Z" fill="${bodyColor}"/>
+                <path d="M56 54L66 35H122V54H56Z" fill="#E6F4F5"/>
+                <path d="M130 35H170C179 35 186 39 194 48L200 54H130V35Z" fill="#E6F4F5"/>
+                <rect x="234" y="67" width="15" height="6" rx="3" fill="#D4A359"/>
+                <circle cx="79" cy="95" r="19" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                <circle cx="79" cy="95" r="7.5" fill="#D4A359"/>
+                <circle cx="199" cy="95" r="19" fill="#2B3440" stroke="${RIM}" stroke-width="4"/>
+                <circle cx="199" cy="95" r="7.5" fill="#D4A359"/>
+            </svg>`;
+        }
+
+        const $ = id => document.getElementById(id);
+        const money = n => '$' + n.toLocaleString('en-US');
+
+        function renderFleet(filter = 'all') {
+            const list = filter === 'all' ? fleetData : fleetData.filter(v => v.category === filter);
+            $('fleetGrid').innerHTML = list.map(v => `
+                <article class="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+                    <div class="bg-raised px-6 pt-5 pb-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs text-ink-3">${v.categoryLabel}</span>
+                            ${v.popular ? '<span class="inline-flex items-center gap-1.5 text-[13px] font-medium"><span class="w-1.5 h-1.5 rounded-full bg-sand"></span>Most popular</span>' : ''}
+                        </div>
+                        <div class="py-3">${getVehicleSVG(v.svgType)}</div>
+                    </div>
+                    <div class="flex flex-1 flex-col p-6">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <h3 class="text-lg font-semibold">${v.name}</h3>
+                            <p class="shrink-0"><span class="text-2xl font-medium tabular-nums">${money(v.rate)}</span><span class="text-[13px] text-ink-3"> /day</span></p>
+                        </div>
+                        <p class="mt-2 text-[15px] leading-[1.55] text-ink-2">${v.description}</p>
+                        <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-2">
+                            <li class="inline-flex items-center gap-1.5"><svg class="icon text-ink-3"><use href="#i-users"/></svg>${v.passengers} seats</li>
+                            <li class="inline-flex items-center gap-1.5"><svg class="icon text-ink-3"><use href="#i-luggage"/></svg>${v.luggage} bags</li>
+                            <li>Automatic</li>
+                            <li>Cold A/C</li>
+                        </ul>
+                        <div class="mt-auto pt-6">
+                            <button type="button" data-book="${v.name}" class="btn btn-line w-full">Reserve this car</button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 2. Dates: local calendar days (toISOString alone is UTC and turns US evenings into tomorrow)
+        const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate() + n); return toISO(d); };
+        const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+        function calculateDays(startStr, endStr) {
+            if (!startStr || !endStr) return 1;
+            const diff = Math.round((new Date(endStr + 'T00:00:00') - new Date(startStr + 'T00:00:00')) / 86400000);
+            return diff > 0 ? diff : 1;
+        }
+
+        // Keep the return date at least one day after pickup
+        function syncReturn(pickupId, returnId) {
+            const pickup = $(pickupId).value;
+            const ret = $(returnId);
+            if (!pickup) return;
+            ret.min = addDays(pickup, 1);
+            if (!ret.value || ret.value <= pickup) ret.value = ret.min;
+        }
+
+        function estimate(pickupId, returnId, vehicleId) {
+            const days = calculateDays($(pickupId).value, $(returnId).value);
+            const rate = Number($(vehicleId).selectedOptions[0].dataset.rate);
+            return { total: days * rate, label: `${days} ${days === 1 ? 'day' : 'days'}` };
+        }
+
+        function updateHeroQuote() {
+            const e = estimate('quotePickupDate', 'quoteReturnDate', 'quoteVehicle');
+            $('quoteDaysLabel').textContent = e.label;
+            $('quoteTotalDisplay').textContent = money(e.total);
+            $('quoteNote').textContent = $('quoteLocation').value.startsWith('PUJ')
+                ? 'Includes curbside handoff at PUJ'
+                : 'Resort delivery in Bávaro or Cap Cana';
+        }
+
+        function updateModalQuote() {
+            const e = estimate('modalPickupDate', 'modalReturnDate', 'modalVehicle');
+            $('modalDaysSummary').textContent = `${e.label} · basic liability included`;
+            $('modalTotalDisplay').textContent = money(e.total);
+        }
+
+        // 3. Reservation dialog (native <dialog>: focus, Escape and backdrop handled by the browser)
+        const modal = $('bookingModal');
+
+        function openBookingModal(vehicle) {
+            $('reservationForm').hidden = false;
+            $('modalConfirmation').hidden = true;
+            $('formErrorBanner').hidden = true;
+            ['Location', 'PickupDate', 'ReturnDate'].forEach(k => { $('modal' + k).value = $('quote' + k).value; });
+            $('modalReturnDate').min = $('quoteReturnDate').min;
+            $('modalVehicle').value = vehicle || $('quoteVehicle').value;
+            updateModalQuote();
+            modal.showModal();
+        }
+
+        modal.addEventListener('click', e => {
+            if (e.target === modal || e.target.closest('[data-close]')) modal.close();
+        });
+
+        $('reservationForm').addEventListener('input', e => e.target.removeAttribute('aria-invalid'));
+
+        $('reservationForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const val = id => $(id).value.trim();
+            const pickup = val('modalPickupDate');
+            const ret = val('modalReturnDate');
+            const checks = {
+                modalPickupDate: !!pickup && pickup >= toISO(new Date()),
+                modalReturnDate: !!ret && ret > pickup,
+                modalName: !!val('modalName'),
+                modalEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('modalEmail')),
+                modalPhone: !!val('modalPhone'),
+            };
+            Object.entries(checks).forEach(([id, ok]) => $(id).setAttribute('aria-invalid', String(!ok)));
+            const firstBad = Object.keys(checks).find(id => !checks[id]);
+            $('formErrorBanner').hidden = !firstBad;
+            if (firstBad) return $(firstBad).focus();
+
+            // TODO: send the request (email, WhatsApp or a form service) here, and show the confirmation only once it succeeds.
+            // shortcut: random reference for the concept; use the ID the booking system returns once it is wired up
+            $('confirmRef').textContent = 'PC-' + Math.floor(1000 + Math.random() * 9000);
+            $('confirmName').textContent = val('modalName').split(' ')[0];
+            $('confirmVehicle').textContent = val('modalVehicle');
+            $('confirmLocation').textContent = $('modalLocation').selectedOptions[0].textContent;
+            $('confirmDates').textContent = `${fmtDate(pickup)} – ${fmtDate(ret)}`;
+            $('confirmTotal').textContent = $('modalTotalDisplay').textContent;
+
+            $('reservationForm').hidden = true;
+            $('modalConfirmation').hidden = false;
+            $('confirmTitle').focus();
+        });
+
+        // 4. Mobile menu
+        const menu = $('mobileMenu');
+        const menuBtn = $('mobileMenuBtn');
+        function toggleMobileMenu(open = menu.hidden) {
+            menu.hidden = !open;
+            menuBtn.setAttribute('aria-expanded', String(open));
+            $('menuIconOpen').classList.toggle('hidden', open);
+            $('menuIconClose').classList.toggle('hidden', !open);
+        }
+        menuBtn.addEventListener('click', () => toggleMobileMenu());
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMobileMenu(false)));
+
+        // 5. Initialization
+        $('currentYear').textContent = new Date().getFullYear();
+
+        const vehicleOptions = fleetData.map(v => `<option value="${v.name}" data-rate="${v.rate}">${v.name} · ${money(v.rate)}/day</option>`).join('');
+        $('quoteVehicle').innerHTML = vehicleOptions;
+        $('modalVehicle').innerHTML = vehicleOptions;
+
+        const today = toISO(new Date());
+        $('quotePickupDate').min = today;
+        $('modalPickupDate').min = today;
+        $('quotePickupDate').value = addDays(today, 3);
+        $('quoteReturnDate').value = addDays(today, 8);
+        syncReturn('quotePickupDate', 'quoteReturnDate');
+        updateHeroQuote();
+        renderFleet();
+
+        document.querySelectorAll('.fleet-filter').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.fleet-filter').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            renderFleet(btn.dataset.filter);
+        }));
+
+        ['quoteLocation', 'quotePickupDate', 'quoteReturnDate', 'quoteVehicle'].forEach(id => $(id).addEventListener('change', () => {
+            syncReturn('quotePickupDate', 'quoteReturnDate');
+            updateHeroQuote();
+        }));
+        ['modalPickupDate', 'modalReturnDate', 'modalVehicle'].forEach(id => $(id).addEventListener('change', () => {
+            syncReturn('modalPickupDate', 'modalReturnDate');
+            updateModalQuote();
+        }));
+
+        $('heroQuoteForm').addEventListener('submit', e => { e.preventDefault(); openBookingModal(); });
+
+        // Every "Book" button on the page; fleet cards pass their vehicle name
+        document.addEventListener('click', e => {
+            const btn = e.target.closest('[data-book]');
+            if (!btn) return;
+            toggleMobileMenu(false);
+            openBookingModal(btn.dataset.book);
+        });
+    </script>
+</body>
+</html>

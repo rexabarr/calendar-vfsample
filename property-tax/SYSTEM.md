@@ -15,7 +15,8 @@ Working notes for building a system that finds over-assessed Harris County homes
 | Protested in 2026 | 424,856 (37%) | |
 | ...through an agent | ~347,000 (81% of protests) | Competitors' customers. Winnable on price and service. |
 | ...by the owner | ~82,700 (19%) | Want a lower bill, did it themselves. Good leads. |
-| ...by the owner, **no reduction** | **18,480** | Warmest leads. Includes 12,245 no-shows. Median home value ~$303K. |
+| ...by the owner, **no-show** | **12,202** | Warmest leads: filed, then never showed up. 8,645 live at the home. |
+| ...by the owner, **showed up and lost** | **6,219** | Next warmest. 4,824 live at the home. |
 | **Never protested** | **732,768** | Biggest pool, coldest. The comp program decides which of these are over-assessed and worth contacting. |
 
 Win rates and value cuts:
@@ -71,7 +72,8 @@ Texas contingency fees usually run 25–50%. Under ~25% is competitive.
 - **Evidence from HCAD:** Tax Code §41.461 says the district must give the owner or agent its hearing evidence on request, at least 14 days before the hearing. §41.67(d) bars evidence that wasn't delivered in time. In Harris County it appears in the owner portal (owners.hcad.org > Documents) once a settlement offer is sent or an informal meeting is scheduled. It only exists after a protest is filed.
 - **Grounds:** market value (needs sale prices) and unequal appraisal (§41.43(b)(3)): the value is above the median of a "reasonable number of comparable properties, appropriately adjusted." "At least 5 comps" is common practice, not law.
 - **Filing evidence:** owners and agents upload evidence through iFile (owners.hcad.org).
-- **Licensing:** charging to represent owners requires TDLR property tax consultant registration (Occupations Code ch. 1152). **Open question:** whether selling DIY evidence packets (AppealDesk model) also requires it. Ask TDLR.
+- **Licensing:** charging to do property tax consulting requires TDLR registration (Occupations Code ch. 1152): pass the exam (70%+), $25 application + $25 registration. **Exemption (§1152.002(a)(8)):** a licensed Texas real estate broker or salesperson, or a licensed appraiser, who consults only on single-family homes, farms or ranches does not need to register. Attorneys and CPAs are also exempt. Consultants may not solicit by promising a specific outcome. **Open question:** whether selling DIY evidence packets counts as consulting. Ask TDLR.
+- **Timing:** January 1 is the valuation date, but new values arrive in April. In 2026, 1.10M of 1.16M home notices went out in April. Agent appointment forms (50-162) can be signed any time.
 - **Sale prices:** Texas is a non-disclosure state. Prices come from the MLS (HAR). Bulk MLS use in a product needs a data license from HAR. **Open question:** ask HAR's data department. Fallback: realtor partners pull comps per client.
 - **Not modeled yet:** homestead 10% cap, over-65/disabled tax freezes.
 
@@ -164,9 +166,20 @@ Tax saved = reduction × the home's combined rate (sum of `curr`/100 over distri
 ### Step 6: Output
 - **Evidence sheet per home:** subject plus 5 comps with adjustments, ready to upload to iFile.
 - **Ranked lead lists:**
-  1. Owner-filed, no reduction (18,480)
-  2. All owner-filers (~82,700)
+  1. Owner-filed, no-show (12,202)
+  2. Owner-filed, showed up and lost (6,219)
   3. Never protested, over-assessed per Step 4 (subset of 732,768)
+- Every lead has the owner's name (`mailto`) and mailing address. No phone or email in HCAD data.
+- Densest lead ZIPs (lists 1+2): 77433 (649), 77429 (385), 77449 (382), 77024 (364), 77373 (360), 77346 (348), 77084 (339), 77375 (332).
+
+### Outreach costs (2026 USPS rates, effective July 12, 2026; vendor prices vary)
+
+| Method | Cost per piece | Targeted? |
+|---|---|---|
+| Door hangers, self-delivered | ~$0.05–0.10 print + your time | Yes, by address (never in mailboxes) |
+| EDDM postcards | ~$0.26 postage + ~$0.05–0.10 print | No: every door on a carrier route |
+| Marketing Mail presort postcards | $0.395–0.467 postage + print, via a mail house with a permit | Yes, by name |
+| Lob / Postalytics / Stannp | ~$0.60–1.05 all-in | Yes |
 - After filing: pull HCAD's evidence from the portal and rebut it.
 
 ### Adding sale prices (market-value case)

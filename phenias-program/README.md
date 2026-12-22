@@ -20,7 +20,7 @@ The folder is plain static files, so any static host works:
 - **Contact details:** the phone number is the one you gave me, and `catansg.com` is assumed from the email domain. Change both in the Contact section if wrong.
 - **Legal wording:** the "For agents" section and its TDLR note are my reading of summaries of Occupations Code ch. 1152. Have TDLR or a lawyer confirm it, and confirm whether an evidence-building tool makes the vendor a consultant.
 - **Status labels:** Evidence sheet and Owner intake are marked "In development" because they are not built yet. Change the label when they ship.
-- **Sample sheet:** all addresses and numbers are made up and stamped as a sample. Keep it that way unless real, anonymized data is approved.
+- **Sample homes:** the five homes in the "proof" section, their comparison homes and every number are made up and stamped as samples. The page works out the adjusted values, median, gap and yearly tax itself from the raw figures in the `HOMES` list in `index.html`, so edit those to change the example. Do not swap in real owners' homes without thinking through privacy.
 
 ## Where the figures come from
 

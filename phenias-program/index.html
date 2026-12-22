@@ -89,22 +89,38 @@ nav.links a:hover { border-bottom-color: var(--accent); }
 .split li::before { content: ""; position: absolute; left: 2px; top: 20px; width: 8px; height: 8px; background: var(--accent); }
 .note { margin-top: 34px; padding: 18px 20px; border-left: 4px solid var(--accent); background: var(--panel); font-size: 15.5px; max-width: 74ch; }
 
-.sheet { margin-top: 36px; background: var(--paper); border: 1px solid var(--line); padding: 28px; position: relative; max-width: 860px; }
-.sheet .stamp { position: absolute; top: 18px; right: 18px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid var(--soon); color: var(--soon); padding: 3px 9px; transform: rotate(2deg); }
-.sheet h3 { font-size: 24px; padding-right: 150px; }
-.sheet .sub { color: var(--muted); font-size: 14.5px; margin: 4px 0 18px; }
-.tbl { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; min-width: 560px; }
-caption { text-align: left; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; }
-th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
-th { font-weight: 600; font-size: 13.5px; color: var(--muted); }
-td.n, th.n { text-align: right; padding-right: 0; padding-left: 12px; font-family: var(--font-mono); font-size: 14.5px; }
-tr.subject td { font-weight: 600; background: color-mix(in srgb, var(--accent) 28%, transparent); }
-.result { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.homes { margin-top: 34px; position: relative; }
+.homes .stamp { display: inline-block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid var(--soon); color: var(--soon); padding: 3px 9px; margin-bottom: 14px; }
+.tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); padding: 6px 18px 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; min-width: 820px; }
+caption { text-align: left; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 12px 0 8px; }
+th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+th { font-weight: 600; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+td.n, th.n { text-align: right; padding-right: 0; padding-left: 14px; font-family: var(--font-mono); font-size: 14.5px; white-space: nowrap; }
+table#list th:last-child, table#list td:last-child { padding-left: 22px; }
+th.n { font-family: var(--font-body); font-size: 13.5px; }
+tbody#list-body tr { cursor: pointer; }
+tbody#list-body tr:hover td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+tbody#list-body tr[aria-selected="true"] td { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.pick { white-space: nowrap; font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: var(--ink); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.save { font-weight: 500; }
+.proof { margin-top: 18px; background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--accent); padding: 26px; }
+.proof.prompt { border-style: dashed; border-left-style: dashed; text-align: left; padding: 18px 22px; }
+.proof h3 { font-size: 26px; }
+.proof .sub { color: var(--muted); font-size: 14.5px; margin: 6px 0 22px; }
+.proof h4 { font-family: var(--font-head); font-size: 18px; margin: 24px 0 6px; }
+.proof h4 span { font-family: var(--font-mono); font-size: 13px; background: var(--accent); color: var(--accent-ink); padding: 1px 7px; margin-right: 8px; vertical-align: 2px; }
+.proof p.how { color: var(--muted); font-size: 15.5px; max-width: 70ch; }
+.cmp { min-width: 760px; margin-top: 12px; }
+.cmp td.n { font-size: 14px; }
+.cmp tfoot td { font-weight: 600; border-bottom: 0; border-top: 2px solid var(--ink); }
+.cmp td.pos { color: var(--ok); } .cmp td.neg { color: var(--soon); }
+.result { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .result div { border-top: 3px solid var(--ink); padding-top: 8px; }
 .result b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 26px; font-variant-numeric: tabular-nums; }
 .result span { font-size: 14px; color: var(--muted); }
-
+.hint { display: none; font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+.proof .foot { margin-top: 20px; font-size: 13.5px; color: var(--muted); }
 .contact { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .card { background: var(--panel); border: 1px solid var(--line); padding: 26px; }
 .card .who { font-family: var(--font-head); font-weight: 700; font-size: 24px; line-height: 1.1; }
@@ -123,8 +139,17 @@ footer p + p { margin-top: 10px; max-width: 90ch; }
   .feat > div { grid-template-columns: 1fr; }
   .split, .contact { grid-template-columns: 1fr; gap: 32px; }
   .result { grid-template-columns: 1fr; }
-  .sheet { padding: 22px 18px; }
-  .sheet h3 { padding-right: 0; margin-top: 26px; }
+  .tbl { padding: 4px 12px 8px; }
+  table#list { min-width: 0; }
+  table#list th:nth-child(2), table#list td:nth-child(2), table#list th:nth-child(3), table#list td:nth-child(3), table#list th:nth-child(4), table#list td:nth-child(4), table#list th:nth-child(7), table#list td:nth-child(7), table#list th:nth-child(9), table#list td:nth-child(9) { display: none; }
+  table#list th:last-child, table#list td:last-child { padding-left: 14px; }
+  .pick { white-space: normal; font-size: 14px; }
+  table#list th { white-space: normal; line-height: 1.25; }
+  table#list td, table#list th { padding-right: 8px; }
+  table#list td.n, table#list th.n { padding-left: 8px; padding-right: 0; font-size: 12.5px; }
+  .hint { display: block; }
+  .proof { padding: 20px 16px; }
+  .proof h3 { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
@@ -141,7 +166,7 @@ footer p + p { margin-top: 10px; max-width: 90ch; }
       <a href="#how">How it works</a>
       <a href="#tools">What's inside</a>
       <a href="#agents">For agents</a>
-      <a href="#sample">Sample sheet</a>
+      <a href="#sample">See the proof</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -195,7 +220,7 @@ footer p + p { margin-top: 10px; max-width: 90ch; }
       <div><h3>Winnable homes</h3><p>Homes valued well above similar homes, filtered by ZIP code, dollars saved and what happened at the 2026 protest. Download exactly what you filtered as a CSV.</p><span class="tag">Available now</span></div>
       <div><h3>Tax districts</h3><p>Every taxing district's rate and the homes inside it. Higher total rates make each dollar of value reduction worth more.</p><span class="tag">Available now</span></div>
       <div><h3>Sign sites</h3><p>Busy crossings with the most protest-worthy homes within three-quarters of a mile, with traffic counts and nearby private lots to ask.</p><span class="tag">Available now</span></div>
-      <div><h3>Evidence sheet</h3><p>A one-page summary per home: the home, its comparison homes, the adjustments and the gap. Layout previewed below.</p><span class="tag soon">In development</span></div>
+      <div><h3>Evidence sheet</h3><p>A one-page summary per home: the home, its comparison homes, the adjustments and the gap. The proof panel below previews it.</p><span class="tag soon">In development</span></div>
       <div><h3>Owner intake</h3><p>A short form to confirm the county's record (square footage, baths, pool), plus photos and repair estimates for condition issues.</p><span class="tag soon">In development</span></div>
     </div>
   </div>
@@ -232,30 +257,20 @@ footer p + p { margin-top: 10px; max-width: 90ch; }
 
 <section id="sample" aria-labelledby="sample-h">
   <div class="wrap">
-    <p class="eyebrow">Planned evidence sheet</p>
-    <h2 id="sample-h">What the owner and the review board see.</h2>
-    <div class="sheet">
-      <span class="stamp">Sample: made-up numbers</span>
-      <h3>100 Example Drive, Cypress TX 77433</h3>
-      <p class="sub">2,900 sq ft · built 2022 · quality grade B · 2026 notice value $548,000</p>
+    <p class="eyebrow">The proof behind every flag</p>
+    <h2 id="sample-h">Click a home to see why it looks over-assessed.</h2>
+    <p class="lede" style="margin-top:20px">This is the view agents work from: the county's notice value, what similar homes are worth, the yearly tax at stake and what happened in 2026. Select any row for the comparison homes and the math.</p>
+    <div class="homes">
+      <span class="stamp">Sample: made-up homes</span>
       <div class="tbl">
-        <table>
-          <caption>Subject home and five comparison homes</caption>
-          <thead><tr><th>Home</th><th class="n">Sq ft</th><th class="n">Year</th><th class="n">County value</th><th class="n">Adjusted to subject</th></tr></thead>
-          <tbody>
-            <tr class="subject"><td>100 Example Dr (subject)</td><td class="n">2,900</td><td class="n">2022</td><td class="n">$548,000</td><td class="n">n/a</td></tr>
-            <tr><td>104 Example Dr</td><td class="n">2,860</td><td class="n">2022</td><td class="n">$498,000</td><td class="n">$505,000</td></tr>
-            <tr><td>212 Sample Ct</td><td class="n">3,010</td><td class="n">2021</td><td class="n">$524,000</td><td class="n">$498,500</td></tr>
-            <tr><td>18 Sample Ct</td><td class="n">2,950</td><td class="n">2022</td><td class="n">$516,000</td><td class="n">$512,000</td></tr>
-            <tr><td>306 Placeholder Ln</td><td class="n">2,780</td><td class="n">2023</td><td class="n">$481,000</td><td class="n">$489,000</td></tr>
-            <tr><td>41 Placeholder Ln</td><td class="n">2,900</td><td class="n">2021</td><td class="n">$511,000</td><td class="n">$507,500</td></tr>
-          </tbody>
+        <table id="list">
+          <caption>Winnable homes (sample)</caption>
+          <thead><tr><th>Address</th><th>ZIP</th><th>Area</th><th class="n">Sq ft</th><th class="n">2026 notice value</th><th class="n">Similar homes</th><th class="n">Above by</th><th class="n">Tax saved / yr</th><th>2026 result</th></tr></thead>
+          <tbody id="list-body"></tbody>
         </table>
       </div>
-      <div class="result">
-        <div><b>$505,000</b><span>median of the adjusted comparison homes</span></div>
-        <div><b>$43,000</b><span>gap, or 7.8% above that median</span></div>
-        <div><b>$990</b><span>a year in tax at a 2.3% total rate</span></div>
+      <div class="proof prompt" id="proof" aria-live="polite" tabindex="-1">
+        <p class="muted">Select a home above to see its proof.</p>
       </div>
     </div>
   </div>
@@ -286,5 +301,68 @@ footer p + p { margin-top: 10px; max-width: 90ch; }
   </div>
 </footer>
 
+<script>
+(function () {
+  var HOMES = [{"addr":"8110 Sample Ridge Dr","zip":"77433","area":"Sample Estates Sec 4","sqft":3420,"eff":2024,"land":118000,"extras":0,"value":886000,"rate":3.21,"perSf":141,"perYr":8700,"result":"No protest","story":"No one protested in 2026, so the county's value stood.","comps":[{"addr":"117 Sample Bend Ln","sqft":3280,"eff":2022,"land":116000,"extras":0,"value":712000},{"addr":"266 Sample Bend Ln","sqft":3060,"eff":2026,"land":112000,"extras":0,"value":691000},{"addr":"83 Sample Ridge Dr","sqft":3360,"eff":2026,"land":109000,"extras":0,"value":741000},{"addr":"572 Sample Bend Ln","sqft":3810,"eff":2020,"land":121000,"extras":0,"value":754000},{"addr":"580 Sample Bend Ln","sqft":3260,"eff":2022,"land":109000,"extras":0,"value":679000},{"addr":"485 Sample Ridge Ct","sqft":3060,"eff":2023,"land":119000,"extras":0,"value":675000}]},{"addr":"2216 Example Park Ct","zip":"77095","area":"Example Park Sec 2","sqft":2740,"eff":2019,"land":96000,"extras":28000,"value":532000,"rate":2.62,"perSf":118,"perYr":3900,"result":"Filed on their own, no-show","story":"The owner filed a protest alone, did not attend the hearing, and the value stood.","comps":[{"addr":"557 Example Park Dr","sqft":2570,"eff":2017,"land":101000,"extras":28000,"value":448000},{"addr":"189 Example Park Ct","sqft":2890,"eff":2019,"land":99000,"extras":28000,"value":489000},{"addr":"607 Example Park Dr","sqft":3020,"eff":2020,"land":87000,"extras":0,"value":477000},{"addr":"115 Example Park Dr","sqft":2870,"eff":2023,"land":97000,"extras":0,"value":458000},{"addr":"717 Example Park Dr","sqft":2870,"eff":2016,"land":88000,"extras":0,"value":440000},{"addr":"139 Example Park Ct","sqft":2880,"eff":2019,"land":87000,"extras":28000,"value":465000}]},{"addr":"415 Placeholder Bend","zip":"77079","area":"Placeholder Oaks","sqft":4210,"eff":2008,"land":310000,"extras":45000,"value":1264000,"rate":2.31,"perSf":165,"perYr":4200,"result":"No protest","story":"No one protested in 2026, so the county's value stood.","comps":[{"addr":"913 Placeholder Bend","sqft":3930,"eff":2008,"land":288000,"extras":45000,"value":1073000},{"addr":"905 Oak Trace Ct","sqft":3870,"eff":2009,"land":316000,"extras":0,"value":1085000},{"addr":"104 Placeholder Bend","sqft":4120,"eff":2008,"land":326000,"extras":45000,"value":1129000},{"addr":"308 Placeholder Bend","sqft":3940,"eff":2007,"land":280000,"extras":0,"value":1001000},{"addr":"898 Placeholder Oaks Ln","sqft":4130,"eff":2008,"land":321000,"extras":45000,"value":1118000},{"addr":"669 Placeholder Bend","sqft":4610,"eff":2011,"land":306000,"extras":45000,"value":1193000}]},{"addr":"37 Demo Creek Ln","zip":"77449","area":"Demo Creek Village","sqft":2310,"eff":2016,"land":52000,"extras":0,"value":357000,"rate":2.88,"perSf":96,"perYr":2800,"result":"Filed on their own, no cut","story":"The owner protested alone and attended, but the value was not lowered.","comps":[{"addr":"124 Creek Village Dr","sqft":2140,"eff":2015,"land":52000,"extras":0,"value":272000},{"addr":"649 Demo Creek Ln","sqft":2120,"eff":2013,"land":58000,"extras":0,"value":276000},{"addr":"519 Demo Creek Ct","sqft":2380,"eff":2016,"land":54000,"extras":0,"value":290000},{"addr":"868 Creek Village Dr","sqft":2300,"eff":2013,"land":48000,"extras":9000,"value":280000},{"addr":"324 Creek Village Dr","sqft":2050,"eff":2019,"land":51000,"extras":0,"value":277000},{"addr":"565 Creek Village Dr","sqft":2500,"eff":2019,"land":51000,"extras":0,"value":320000}]},{"addr":"902 Mock Meadow Way","zip":"77375","area":"Mock Meadow Sec 7","sqft":2980,"eff":2021,"land":88000,"extras":12000,"value":557000,"rate":2.45,"perSf":128,"perYr":5200,"result":"Filed on their own, won a cut","story":"The owner protested alone and won a lower value at the hearing.","comps":[{"addr":"252 Mock Meadow Ln","sqft":2780,"eff":2020,"land":95000,"extras":0,"value":485000},{"addr":"219 Meadow Run Ct","sqft":2970,"eff":2017,"land":98000,"extras":0,"value":487000},{"addr":"253 Mock Meadow Way","sqft":3200,"eff":2021,"land":98000,"extras":12000,"value":540000},{"addr":"511 Mock Meadow Ln","sqft":2860,"eff":2023,"land":91000,"extras":0,"value":510000},{"addr":"508 Meadow Run Ct","sqft":2680,"eff":2018,"land":97000,"extras":0,"value":464000},{"addr":"495 Mock Meadow Ln","sqft":3190,"eff":2021,"land":81000,"extras":0,"value":528000}]}];
+  var usd = function (n) { return (n < 0 ? "-$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US"); };
+  var signed = function (n) { return n === 0 ? "$0" : (n > 0 ? "+" : "-") + "$" + Math.abs(Math.round(n)).toLocaleString("en-US"); };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function median(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = s.length / 2; return s.length % 2 ? s[Math.floor(m)] : (s[m - 1] + s[m]) / 2; }
+  function calc(h) {
+    var rows = h.comps.map(function (c) {
+      var size = Math.round(h.perSf * (h.sqft - c.sqft)), age = Math.round(h.perYr * (h.eff - c.eff)), le = (h.land - c.land) + (h.extras - c.extras);
+      return { c: c, size: size, age: age, le: le, adj: c.value + size + age + le };
+    });
+    var med = Math.round(median(rows.map(function (r) { return r.adj; }))), gap = h.value - med;
+    return { rows: rows, med: med, gap: gap, pct: gap / h.value, tax: Math.round(gap * h.rate / 100) };
+  }
+  var body = document.getElementById("list-body"), box = document.getElementById("proof"), sel = null;
+  function td(text, cls) { var t = el("td", cls, text); return t; }
+  HOMES.forEach(function (h, i) {
+    var r = calc(h); h._r = r;
+    var tr = document.createElement("tr"); tr.setAttribute("aria-selected", "false");
+    var a = td(""); var b = el("button", "pick", h.addr); b.type = "button"; b.setAttribute("aria-controls", "proof"); a.appendChild(b); tr.appendChild(a);
+    [td(h.zip), td(h.area), td(h.sqft.toLocaleString("en-US"), "n"), td(usd(h.value), "n"), td(usd(r.med), "n"), td((r.pct * 100).toFixed(1) + "%", "n"), td(usd(r.tax), "n save"), td(h.result)].forEach(function (c) { tr.appendChild(c); });
+    tr.addEventListener("click", function () { show(i, tr); });
+    b.addEventListener("click", function (e) { e.stopPropagation(); show(i, tr); });
+    body.appendChild(tr);
+  });
+  function show(i, tr) {
+    var h = HOMES[i], r = h._r;
+    Array.prototype.forEach.call(body.children, function (x) { x.setAttribute("aria-selected", x === tr ? "true" : "false"); });
+    box.className = "proof"; box.replaceChildren();
+    box.appendChild(el("h3", null, "Why " + h.addr + " looks over-assessed"));
+    box.appendChild(el("p", "sub", h.sqft.toLocaleString("en-US") + " sq ft · effective year " + h.eff + " · county value " + usd(h.value) + " · tax rate " + h.rate.toFixed(2) + "% across its districts"));
+    var s1 = el("h4"); s1.appendChild(el("span", null, "1")); s1.appendChild(document.createTextNode("Similar homes in the county's own records")); box.appendChild(s1);
+    box.appendChild(el("p", "how", "Same HCAD neighborhood and quality grade, size within 15%, effective age within 5 years. The screen uses up to 10 such homes. This sample shows six."));
+    var s2 = el("h4"); s2.appendChild(el("span", null, "2")); s2.appendChild(document.createTextNode("Adjust each one to match this home")); box.appendChild(s2);
+    box.appendChild(el("p", "how", "Size at " + usd(h.perSf) + " per sq ft and age at " + usd(h.perYr) + " per year, as measured in this neighborhood. Land and extras such as a pool use the county's own values for each parcel."));
+    box.appendChild(el("p", "hint", "Swipe the table sideways to see every adjustment."));
+    var wrap = el("div", "tbl"); wrap.style.padding = "0 12px 8px";
+    var t = el("table", "cmp");
+    var hd = document.createElement("thead"), hr = document.createElement("tr");
+    ["Similar home", "Sq ft", "Year", "County value", "Size", "Age", "Land and extras", "Adjusted value"].forEach(function (x, k) { hr.appendChild(el("th", k ? "n" : null, x)); });
+    hd.appendChild(hr); t.appendChild(hd);
+    var tb = document.createElement("tbody");
+    r.rows.forEach(function (x) {
+      var row = document.createElement("tr");
+      row.appendChild(td(x.c.addr)); row.appendChild(td(x.c.sqft.toLocaleString("en-US"), "n")); row.appendChild(td(String(x.c.eff), "n")); row.appendChild(td(usd(x.c.value), "n"));
+      [x.size, x.age, x.le].forEach(function (v) { row.appendChild(td(signed(v), "n " + (v > 0 ? "pos" : v < 0 ? "neg" : ""))); });
+      row.appendChild(td(usd(x.adj), "n")); tb.appendChild(row);
+    });
+    t.appendChild(tb);
+    var tf = document.createElement("tfoot"), fr = document.createElement("tr"); fr.appendChild(td("Median of the adjusted values")); for (var k = 0; k < 6; k++) fr.appendChild(td("", "n")); fr.appendChild(td(usd(r.med), "n")); tf.appendChild(fr); t.appendChild(tf);
+    wrap.appendChild(t); box.appendChild(wrap);
+    var s3 = el("h4"); s3.appendChild(el("span", null, "3")); s3.appendChild(document.createTextNode("The gap and what it is worth")); box.appendChild(s3);
+    var res = el("div", "result");
+    [[usd(r.gap), "county value " + usd(h.value) + " minus the " + usd(r.med) + " median, " + (r.pct * 100).toFixed(1) + "% of its value"], [usd(r.tax) + " a year", "the gap times its " + h.rate.toFixed(2) + "% total tax rate"], [h.result, h.story]].forEach(function (x, k) {
+      var d = el("div"); d.appendChild(el("b", null, x[0])); d.appendChild(el("span", null, x[1])); if (k === 2) d.firstChild.style.fontSize = "19px"; res.appendChild(d);
+    });
+    box.appendChild(res);
+    box.appendChild(el("p", "foot", "Sample homes and numbers, made up to show the layout. A real sheet uses the county's own records for each home. A gap above similar homes is a starting point for a protest, not a prediction of the result."));
+    if (box.scrollIntoView) box.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+})();
+</script>
 </body>
 </html>

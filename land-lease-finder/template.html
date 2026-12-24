@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Land lease finder</title>
+<meta name="claude:search" content="Land lease finder: a calculator that ranks land for sale by who would rent it and whether the numbers work. Adjust cash, seller financing, rent and yard cost, and each site shows whether it is worth a call, with the most you should pay. Dark plum page with a ranked list and price bars. Also called a land deal screener or ground lease calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#2a1b31;--line:#4d3a56;--ink:#fff;--soft:#cdbfd6;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:1240px;margin:auto;padding:24px 16px}
+h1{font:300 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:8px 0 12px;max-width:22ch}
+h2{font:300 32px/1.1 "Inter Tight",Inter,sans-serif;margin:48px 0 12px}
+h3{font-size:17px;margin:0}
+p,li{max-width:70ch}a{color:var(--rose)}.soft{color:var(--soft)}small{font-size:14px;color:var(--soft)}
+form{background:var(--panel);padding:16px;border-radius:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 16px;align-items:end}
+label{font-size:14px;color:var(--soft);display:block}
+input,select{width:100%;min-height:44px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--dusk);border-radius:8px;padding:8px 10px;margin-top:4px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.more{grid-column:1/-1}.more summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 16px;align-items:end}
+#list{display:grid;gap:10px;margin-top:16px}
+details.site{background:var(--panel);border-radius:12px}
+details.site>summary{cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) minmax(0,1.3fr);gap:8px 20px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--dusk)}.bar .m{background:var(--rose)}
+.v{font-weight:600}.v small{display:block;font-weight:400}
+.pass .v{color:var(--rose)}
+.in{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px}
+dl{align-content:start;display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0;font-size:15px}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}dt{color:var(--soft)}
+ul.t{list-style:none;padding:0;margin:8px 0;font-size:15px}.t b{display:inline-block;width:3em}
+.t .no b{color:var(--rose)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+@media(max-width:760px){details.site>summary{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1 id="head">Land lease finder</h1>
+<p class="soft" id="sub"></p></header>
+<main style="padding-top:0">
+<form id="f" onsubmit="return false">
+<label>Cash you have<input id="cash" type="number" value="/*CASH*/" step="10000" min="0"></label>
+<label>How you buy<select id="fin"><option value="cash">All cash</option><option value="owner">Owner financing</option></select></label>
+<label>Down payment %<input id="down" type="number" value="25" min="0" max="100"></label>
+<label>Seller's interest rate %<input id="rate" type="number" value="9" step="0.25" min="0"></label>
+<label>Loan spread over (years)<input id="yrs" type="number" value="20" min="1"></label>
+<label>Balloon due (years)<input id="ball" type="number" value="5" min="1"></label>
+<label>Yard plan<select id="mode"><option value="asis">Lease land as it is</option><option value="built">Build a gravel yard first</option></select></label>
+<label>Return you want %<input id="target" type="number" value="9" step="0.5" min="1"></label>
+<label>Market<select id="market"><option value="">All markets</option></select></label>
+<label>Tenant type<select id="use"><option value="">Best match</option><option value="yard">Yard and storage</option><option value="pad">Drive-thru or retail pad</option><option value="farm">Farm or grazing</option></select></label>
+<label>Show<select id="show"><option value="near">Best and near misses</option><option value="all">Every site</option></select></label>
+<details class="more"><summary>Rent, cost and tax assumptions (replace with local quotes)</summary><div class="g">
+<label>OKC finished-yard rent, $/acre/month<input id="r_Oklahoma_City" type="number" value="1900" step="50"></label>
+<label>Cities near Houston<input id="r_Near_Houston" type="number" value="1500" step="50"></label>
+<label>San Antonio<input id="r_San_Antonio" type="number" value="2000" step="50"></label>
+<label>Pittsburgh<input id="r_Pittsburgh" type="number" value="1500" step="50"></label>
+<label>As-is land rents for, % of finished yard<input id="asis" type="number" value="50" min="0" max="100"></label>
+<label>Gravel yard cost, $/acre<input id="build" type="number" value="175000" step="5000"></label>
+<label>Usable share of land %<input id="usable" type="number" value="80" min="10" max="100"></label>
+<label>Property tax %/year<input id="tax" type="number" value="2" step="0.1"></label>
+<label>Months empty before a tenant<input id="empty" type="number" value="12" min="0"></label></div></details>
+</form>
+<div id="list" aria-live="polite"></div>
+
+<h2>Which land leases are worth chasing</h2>
+<div class="scroll"><table><thead><tr><th>Tenant</th><th>What they need</th><th>What they pay</th><th>For your first deal</th></tr></thead><tbody>
+<tr><td>Contractor, truck and equipment yards</td><td>1 to 10 acres, minutes from a highway, truck access, outdoor storage allowed</td><td>Asking about $1,700 to $2,000 per acre a month in OKC and $3,000 to $6,000 in Houston</td><td><strong>Best fit.</strong> Small parcels, simple use, many possible tenants</td></tr>
+<tr><td>Drive-thru and retail pads</td><td>About 0.7 to 2 acres, around 25,000 cars a day, easy in and out</td><td>Often 5% to 8% of land value a year, on leases near 20 years</td><td>Only with a signed tenant. The yield is thin and below typical seller loan rates</td></tr>
+<tr><td>Solar and battery storage</td><td>Large tracts or a site beside a substation</td><td>One vendor puts Texas solar near $742 per acre a year</td><td>Skip. Slow, technical and hard to win on small parcels</td></tr>
+<tr><td>Farming and grazing</td><td>Soil, water and fencing</td><td>US averages in 2026: $160 per acre a year for cropland, $16.50 for pasture</td><td>Skip as an investment. It helps cover taxes while you hold</td></tr>
+</tbody></table></div>
+
+<h2>Rules for a first deal</h2>
+<ol>
+<li><strong>Find the tenant before you close.</strong> Ask for 60 to 90 days of due diligence with a refundable deposit, and advertise the lease during it.</li>
+<li><strong>Call the planning office first.</strong> Ask: "Is outdoor storage allowed on this parcel by right, and what surface, fence and drainage would you require?" Get the answer in writing.</li>
+<li><strong>Get three rent quotes</strong> from local industrial brokers and put the lowest one in the form above.</li>
+<li><strong>Check the ground.</strong> Order a survey, title search and Phase I environmental report. Confirm legal truck access, utilities, slope and wetlands.</li>
+<li><strong>Read deed restrictions and easements.</strong> They can block a use even where zoning allows it.</li>
+<li><strong>With owner financing,</strong> take title at closing with a recorded deed, confirm the seller's own loan is paid off or handled, and ask for no prepayment penalty and at least a 7-year balloon.</li>
+<li><strong>In the lease,</strong> have the tenant pay taxes, insurance and upkeep, raise rent about 3% a year, take a deposit and personal guarantee, and ban fuel or waste storage without consent.</li>
+<li><strong>Keep your reserve.</strong> The calculator already sets aside the months empty that you enter.</li>
+</ol>
+
+<h2>What the numbers rest on</h2>
+<p>Asking prices come from Zillow listings pulled on the date below. Traffic counts and highway distances are from the Federal Highway Administration's 2024 data. Flood zones are from FEMA maps. Distances use the listing's map pin, so they are close but not exact.</p>
+<p>Rents are asking rents from a handful of listings. OKC is the best supported. The figure for cities near Houston leans on two small-market Texas listings at about $830 and $1,750 per acre a month. San Antonio and Pittsburgh are guesses: the one usable Pittsburgh listing worked out to about $450 per acre a month. As-is rent, usable share and property tax are estimates. OKC property tax is probably nearer 1% than 2%. The program can't see zoning, utilities, wetlands, deed restrictions or whether a seller will finance.</p>
+<p>Sources: <a href="https://www.crexi.com/lease/properties/OK/Oklahoma_City/Land">OKC land leases</a>, <a href="https://www.crexi.com/lease/properties/TX/Magnolia_Gardens/Industrial-Land">Houston yard leases</a>, <a href="https://www.landsearch.com/leases/pittsburgh-pa">Pittsburgh land leases</a>, <a href="https://terrapincg.com/news/industrial-outdoor-storage-ios-development-cost-2026">yard building costs</a>, <a href="https://officeconsumer.com/what-are-the-commercial-ground-lease-rates-w-examples-faqs/">ground rent rates</a>, <a href="https://jackintheboxfranchising.com/site-requirements-jack-in-the-box-franchising">drive-thru site needs</a>, <a href="https://www.smartenergyusa.com/solar-farm-lease/texas/">solar rents</a>, <a href="https://agrilife.org/texasaglaw/?p=16429">USDA farm rents</a>, <a href="https://www.herringbank.com/?p=10322">Texas land loans</a>.</p>
+<p><small>This is a screening tool, not an appraisal or legal advice. Listings pulled <span id="date">/*DATE*/</span>.</small></p>
+</main>
+<script>{
+const S=/*SITES*/[];
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=n=>(n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US'),pct=n=>(n*100).toFixed(1)+'%';
+const NAMES={yard:'Contractor or truck yard',pad:'Drive-thru or retail pad',farm:'Farm or grazing'};
+const PAD_RATE=.065,FARM_RENT=50,CLOSING=.03,CHECKS=10000,INSURE=1500,KEEP=.9;
+
+function payment(loan,rate,years){const r=rate/12,n=years*12;return 12*(r?loan*r/(1-(1+r)**-n):loan/n)}
+function balance(loan,rate,years,after){const r=rate/12,n=years*12,k=Math.min(after,years)*12;return r?loan*((1+r)**n-(1+r)**k)/((1+r)**n-1):loan*(1-k/n)}
+function deal(s,a){
+  const use=a.use||Object.keys(s.fit).reduce((x,y)=>s.fit[y]>s.fit[x]?y:x);
+  const land=s.acres*a.usable,built=use==='yard'&&a.mode==='built';
+  const rent=use==='yard'?a.rent[s.market]*12*land*(built?1:a.asis):use==='pad'?PAD_RATE*s.price:FARM_RENT*s.acres;
+  const build=built?a.build*land:0,noi=rent*KEEP;
+  const loan=a.fin==='owner'?s.price*(1-a.down):0,pay=payment(loan,a.rate,a.yrs);
+  const reserve=a.empty/12*(s.price*a.tax+pay+INSURE);
+  const need=s.price-loan+s.price*CLOSING+CHECKS+build+reserve,flow=noi-pay;
+  const cap=noi/(s.price*(1+CLOSING)+CHECKS+build);
+  const max=use==='pad'?null:Math.max(0,(noi/a.target-build-CHECKS)/(1+CLOSING));
+  const tests=[
+    [s.fit[use]>=60,`Location suits this tenant (${s.fit[use]} out of 100, need 60)`,'Weak location'],
+    [s.flood==='none',s.flood==='none'?'No mapped high-risk flood zone':s.flood==='in'?'In a high-risk flood zone':'High-risk flood zone touches or sits beside it','Flood risk'],
+    [need<=a.cash,`Total cash needed fits your ${usd(a.cash)}`,`Needs ${usd(need)} in cash`],
+    [flow>0,'Rent covers the loan payment','Rent misses the loan payment'],
+    [cap>=a.target,`Earns your ${pct(a.target)} return at the asking price`,`Offer ${usd(max||0)} or less`],
+    [cap<=.15,cap<=.15?'Return is believable':`A ${pct(cap)} return is too good to trust. Find out why the land is cheap`,'Too cheap, find out why']];
+  const failed=tests.filter(t=>!t[0]).length;
+  const near=failed>0&&tests[0][0]&&tests[1][0]&&max!==null&&max>=s.price*.7;
+  return{s,use,rent,build,noi,loan,pay,reserve,need,flow,cap,max,tests,failed,level:failed?near?1:0:2,ball:balance(loan,a.rate,a.yrs,a.ball)};
+}
+// self-check: a $100k loan at 6% over 30 years costs $599.55 a month
+console.assert(Math.abs(payment(1e5,.06,30)/12-599.55)<.01&&Math.abs(balance(1e5,.06,30,30))<.01&&balance(1e5,.06,30,0)===1e5,'loan math');
+
+const key=m=>'r_'+m.replace(/ /g,'_'),markets=[...new Set(S.map(s=>s.market))].sort();
+$('market').insertAdjacentHTML('beforeend',markets.map(m=>`<option>${esc(m)}</option>`).join(''));
+function read(){const n=i=>Math.max(0,+$(i).value||0),p=i=>n(i)/100;
+  return{cash:n('cash'),fin:$('fin').value,down:Math.min(1,p('down')),rate:p('rate'),yrs:n('yrs')||1,ball:n('ball'),mode:$('mode').value,target:p('target')||.01,use:$('use').value,
+    rent:Object.fromEntries(markets.map(m=>[m,$(key(m))?n(key(m)):2000])),asis:p('asis'),build:n('build'),usable:p('usable'),tax:p('tax'),empty:n('empty')}}
+function row(d){const s=d.s,top=Math.max(s.price,d.max||0),w=v=>Math.max(1,v/top*100);
+  const word=['Does not work','Near miss','Worth a call'][d.level],why=d.level===2?`${pct(d.cap)} a year once leased`:esc(d.tests.filter(t=>!t[0]).map(t=>t[2]).join('. '));
+  return`<details class="site ${d.level===2?'pass':''}"><summary><div><h3>${esc(s.address)}</h3><small>${s.acres.toFixed(1)} acres, ${esc(s.market)}. ${NAMES[d.use]}${s.note?'. <strong>See note</strong>':''}</small></div>
+  <div><div class="bar"><span>Asking</span><i style="width:${w(s.price)}%"></i><span>${usd(s.price)}</span></div>${d.max===null?'<small>Needs a signed tenant to price</small>':`<div class="bar"><span>Most to pay</span><i class="m" style="width:${w(d.max)}%"></i><span>${usd(d.max)}</span></div>`}</div>
+  <div class="v">${word}<small>${why}</small></div></summary>
+  <div class="in"><div><ul class="t">${d.tests.map(t=>`<li class="${t[0]?'':'no'}"><b>${t[0]?'Yes':'No'}</b> ${esc(t[1])}</li>`).join('')}</ul>
+  <p><a href="${esc(s.url)}">Open the listing</a> &nbsp; <a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}">See it on a map</a></p>${s.note?`<p><strong>Check first:</strong> ${esc(s.note)}</p>`:''}</div>
+  <dl><dt>Rent a year, if leased</dt><dd>${usd(d.rent)}</dd><dt>After 10% for gaps and costs</dt><dd>${usd(d.noi)}</dd>${d.loan?`<dt>Loan payments a year</dt><dd>${usd(d.pay)}</dd><dt>Still owed at the balloon</dt><dd>${usd(d.ball)}</dd>`:''}<dt>Left over each year</dt><dd>${usd(d.flow)}</dd></dl>
+  <dl>${d.build?`<dt>Yard construction</dt><dd>${usd(d.build)}</dd>`:''}<dt>Reserve while empty</dt><dd>${usd(d.reserve)}</dd><dt>Total cash needed</dt><dd>${usd(d.need)}</dd><dt>Busiest road beside it</dt><dd>${s.aadt?s.aadt.toLocaleString('en-US')+' cars/day':'No count'}</dd><dt>Nearest freeway</dt><dd>${s.hwy?'Within '+s.hwy+' mi':'Over 5 mi'}</dd></dl></div></details>`}
+function draw(){const a=read(),mk=$('market').value;
+  const all=S.filter(s=>!mk||s.market===mk).map(s=>deal(s,a)).sort((x,y)=>y.level-x.level||(y.max??0)/y.s.price-(x.max??0)/x.s.price);
+  const yes=all.filter(d=>d.level===2).length,near=all.filter(d=>d.level===1).length,list=$('show').value==='all'?all:all.filter(d=>d.level);
+  $('head').textContent=`${yes} of ${all.length} sites ${yes===1?'is':'are'} worth a call, ${near} come close`;
+  $('sub').textContent='Each site is matched to the tenant most likely to rent it, then tested on location, flood risk, your cash, loan payments and return. Zoning is not tested, so call the planning office before you offer.';
+  $('list').innerHTML=list.map(row).join('')||'<p>Nothing works or comes close with these numbers. Choose "Every site" to see why.</p>'}
+$('f').addEventListener('input',draw);draw();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
